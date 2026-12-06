@@ -25,7 +25,7 @@ export const TRAVEL_GUIDES: TravelGuide[] = [
     category: 'Smart Booking Guide',
     readTime: '4 min read',
     publishedDate: '2026-11-30',
-    titleTag: 'Real Travel Expert vs. Booking Apps & Bots: 5 Things Flyers Wish They Knew | Nepal Flight Hub',
+    titleTag: 'Human Travel Expert vs. Booking Apps | Nepal Flight Hub',
     metaDescription:
       'Discover why booking flights from Nepal with a real 24/7 human advisor protects you from hidden baggage fees, transit-visa traps, and chatbot refund delays.',
     h1: 'Real Travel Expert vs. Booking Apps & Bots: Why Personal Verification Matters',
@@ -82,7 +82,7 @@ export const TRAVEL_GUIDES: TravelGuide[] = [
     category: 'Study Abroad Guide',
     readTime: '4 min read',
     publishedDate: '2026-11-30',
-    titleTag: '40kg–46kg Student Baggage & Transit-Visa Guide for Nepali Flyers | Nepal Flight Hub',
+    titleTag: '40kg Student Baggage & Transit Guide | Nepal Flight Hub',
     metaDescription:
       'How Nepali students heading to Australia, Japan, UK & Canada unlock 40kg–46kg baggage allowances, transit-safe layovers, and AUD/Wise family payment.',
     h1: '40kg–46kg Student Baggage & Transit Guide for Nepali Students',
@@ -131,7 +131,7 @@ export const TRAVEL_GUIDES: TravelGuide[] = [
     category: 'Safety & Transparency',
     readTime: '3 min read',
     publishedDate: '2026-11-30',
-    titleTag: 'How to Verify Your Airline Ticket (PNR) & Pay Safely | Nepal Flight Hub',
+    titleTag: 'Verify Flight PNR & Pay Safely | Nepal Flight Hub',
     metaDescription:
       'Step-by-step guide to verifying your issued e-ticket PNR directly on airline websites and understanding transparent payments via Aseem & Consulting Pvt. Ltd.',
     h1: 'How to Verify Your Ticket (PNR) & Book Safely with Nepal Flight Hub',

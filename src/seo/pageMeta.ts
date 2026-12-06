@@ -91,7 +91,7 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
   const orgId = `${SITE_URL}/#organization`;
 
   if (pathname === '/terms-and-conditions') {
-    const title = 'Terms & Conditions — Nepal Flight Hub | All-in-One Travel Solutions';
+    const title = 'Terms & Conditions | Nepal Flight Hub';
     const description =
       'Terms & Conditions and legal disclosure for Nepal Flight Hub (nepalflighthub.com), operated by Aseem & Consulting Pvt. Ltd., registered in Nepal.';
     const canonical = `${SITE_URL}/terms-and-conditions`;
@@ -126,7 +126,7 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
   }
 
   if (pathname === '/guides') {
-    const title = `Nepal Travel & Smart Booking Guides — Human Help vs. Bots | ${BRAND.name}`;
+    const title = `Nepal Flight & Travel Guides | ${BRAND.name}`;
     const description = `Read practical Nepal flight booking guides: why human travel experts beat bots, how 40kg student baggage works, and how to verify your e-ticket PNR safely.`;
     const canonical = `${SITE_URL}/guides`;
 
@@ -210,7 +210,7 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
   }
 
   if (pathname === '/contact') {
-    const title = `About & Contact ${BRAND.name} — Kushma, Parbat Travel Agency | ${BRAND.phoneDisplay}`;
+    const title = `About & Contact Kushma Desk | ${BRAND.name}`;
     const description = `Contact ${BRAND.name} (${BRAND.legalOperator}) in Kushma 05, Parbat, Nepal. 24/7 phone & WhatsApp ticketing (${BRAND.phoneDisplay}), Wise/remittance payment & visa desk.`;
     const canonical = `${SITE_URL}/contact`;
 
@@ -244,7 +244,7 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
   }
 
   if (pathname === '/visa-assistance') {
-    const title = `Visa Assistance Nepal — Australia, Japan, UK, Schengen, USA & Dubai | ${BRAND.name}`;
+    const title = `Visa Assistance Nepal — Tourist & Student | ${BRAND.name}`;
     const description = `Tourist, Visitor & Student Visa documentation assistance from Nepal for Australia, Japan, UK, Schengen, USA, Canada, UAE & Thailand. ${BRAND.phoneDisplay}.`;
     const canonical = `${SITE_URL}/visa-assistance`;
 
@@ -350,7 +350,7 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
   }
 
   if (pathname === '/treks') {
-    const title = `Nepal Trekking Packages — Kokhe Danda, Khopra Ridge, ABC & Annapurna | ${BRAND.name}`;
+    const title = `Nepal Treks — Annapurna & Parbat | ${BRAND.name}`;
     const description = `Guided Nepal treks operated from Kushma, Parbat & Pokhara: Kokhe Danda, Khopra Ridge, Mardi Himal, Poon Hill, Annapurna Base Camp & Circuit.`;
     const canonical = `${SITE_URL}/treks`;
 
@@ -463,7 +463,7 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
   }
 
   if (pathname === '/vacations') {
-    const title = `Holiday & Tour Packages from Nepal — Mustang, Dubai, Thailand & Bali | ${BRAND.name}`;
+    const title = `Holiday Tour Packages from Nepal | ${BRAND.name}`;
     const description = `Explore customizable domestic & international tour packages from Nepal: Pokhara–Kushma–Mustang, Dubai & Abu Dhabi, Thailand, Bali, and Kathmandu–Everest.`;
     const canonical = `${SITE_URL}/vacations`;
 
@@ -575,7 +575,7 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
   }
 
   if (pathname === '/flights') {
-    const title = 'Flight Booking Agency Nepal | Domestic & International Routes | Nepal Flight Hub';
+    const title = 'Flight Routes Nepal — Domestic & Intl | Nepal Flight Hub';
     const description =
       'Book live domestic Nepal flights (Buddha Air, Yeti, Shree, Tara) and international airfares worldwide with 40kg student baggage & 24/7 human ticketing (+977 9857619999).';
     const canonical = `${SITE_URL}/flights`;
@@ -682,7 +682,7 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
   }
 
   if (pathname === '/web-check-in') {
-    const title = `Airline Web Check-In Portal (${AIRLINE_CHECKIN_SEO_PAGES.length} Airlines) | Nepal Flight Hub Nepal`;
+    const title = `Airline Web Check-In (${AIRLINE_CHECKIN_SEO_PAGES.length} Carriers) | ${BRAND.name}`;
     const description = `Official online web check-in links, baggage counter timing, and PNR help for ${AIRLINE_CHECKIN_SEO_PAGES.length} domestic Nepal & global airlines including Buddha Air, Yeti, Nepal Airlines, Qatar & Emirates.`;
     const canonical = `${SITE_URL}/web-check-in`;
 
@@ -719,7 +719,7 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
     const slug = pathname.replace('/web-check-in/', '');
     const airline = getAirlineCheckinBySlug(slug);
     if (airline) {
-      const title = `${airline.name} (${airline.code}) Online Web Check-In Guide & Link | Nepal Flight Hub`;
+      const title = `${airline.name} (${airline.code}) Web Check-In | ${BRAND.name}`;
       const description = `Official ${airline.name} (${airline.code}) web check-in link, opening windows, airport counter cutoff times, and 24/7 Nepal flight booking/PNR assistance (+977 9857619999).`;
       const canonical = `${SITE_URL}/web-check-in/${airline.slug}`;
 
@@ -789,7 +789,7 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
   }
 
   return {
-    title: 'Nepal Flight Hub | Flight Booking Agency Nepal — Domestic & Intl',
+    title: 'Nepal Flight Hub | Nepal Domestic & International Flights',
     description:
       'Nepal 24/7 flight booking agency in Kushma, Parbat. Book Buddha, Yeti & Shree domestic flights, 40kg student international airfares, airline check-in & visas. +977 9857619999.',
     canonical: `${SITE_URL}/`,

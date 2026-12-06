@@ -23,7 +23,7 @@ export interface FlightRouteSeo {
 export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   {
     slug: 'kathmandu-to-pokhara',
-    titleTag: 'Kathmandu to Pokhara Flights (KTM–PKR) — Book Buddha, Yeti & Shree | Nepal Flight Hub',
+    titleTag: 'Kathmandu to Pokhara Flights (KTM–PKR) | Nepal Flight Hub',
     metaDescription:
       'Book live Kathmandu (KTM) to Pokhara (PKR) domestic flights on Buddha Air, Yeti Airlines & Shree Airlines with 24/7 WhatsApp/phone booking & eSewa/Khalti payment.',
     h1: 'Kathmandu to Pokhara Flights (KTM → PKR)',
@@ -67,7 +67,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'kathmandu-to-bhairahawa',
-    titleTag: 'Kathmandu to Bhairahawa Flights (KTM–BWA) — Lumbini & International Connections',
+    titleTag: 'Kathmandu to Bhairahawa Flights (KTM–BWA) | Nepal Flight Hub',
     metaDescription:
       'Compare Kathmandu (KTM) to Bhairahawa / Gautam Buddha Airport (BWA) flights across Buddha Air, Yeti & Shree Airlines. Instant PNR & 24/7 Nepal support.',
     h1: 'Kathmandu to Bhairahawa Flights (KTM → BWA)',
@@ -105,7 +105,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'kathmandu-to-lukla',
-    titleTag: 'Kathmandu to Lukla Flights (KTM / Ramechhap – LUA) — Everest Trek Tickets',
+    titleTag: 'Kathmandu / Manthali to Lukla Flights | Nepal Flight Hub',
     metaDescription:
       'Book Kathmandu or Manthali (Ramechhap) to Lukla (LUA) flights on Tara Air, Summit Air & Sita Air with weather rebooking help from Nepal Flight Hub.',
     h1: 'Kathmandu & Ramechhap to Lukla Flights (LUA)',
@@ -143,7 +143,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'pokhara-to-jomsom',
-    titleTag: 'Pokhara to Jomsom Flights (PKR–JMO) — Mustang & Muktinath Tickets | Nepal Flight Hub',
+    titleTag: 'Pokhara to Jomsom Flights (PKR–JMO) | Nepal Flight Hub',
     metaDescription:
       'Book morning Pokhara (PKR) to Jomsom (JMO) flights for Upper Mustang & Muktinath Darshan, or private Scorpio jeep options from Kushma & Pokhara.',
     h1: 'Pokhara to Jomsom Flights (PKR → JMO)',
@@ -181,7 +181,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'everest-mountain-flight',
-    titleTag: 'Everest Mountain Scenic Flight from Kathmandu — Book Guaranteed Window Seat',
+    titleTag: 'Everest Mountain Scenic Flight KTM | Nepal Flight Hub',
     metaDescription:
       'Book a 55-minute Everest Experience scenic mountain flight from Kathmandu (KTM) on Buddha Air, Yeti or Shree Airlines with guaranteed window seat.',
     h1: 'Everest Mountain Scenic Flight (Kathmandu)',
@@ -214,7 +214,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'kathmandu-to-sydney',
-    titleTag: 'Kathmandu to Sydney Flights (KTM–SYD) — 40kg Student Fares | Nepal Flight Hub',
+    titleTag: 'Kathmandu to Sydney 40kg Student Flights | Nepal Flight Hub',
     metaDescription:
       'Compare Kathmandu to Sydney (SYD) & Melbourne airfares with 40kg–46kg student extra baggage on Singapore Airlines, Malaysia Airlines, Qatar & Cathay. Call +977 9857619999.',
     h1: 'Kathmandu to Sydney Flights (KTM → SYD) & Student Fares',
@@ -259,7 +259,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'kathmandu-to-tokyo',
-    titleTag: 'Kathmandu to Tokyo Flights (KTM–NRT/HND) — Direct Nepal Airlines, ANA & JAL',
+    titleTag: 'Kathmandu to Tokyo Flights (KTM–NRT/HND) | Nepal Flight Hub',
     metaDescription:
       'Book Kathmandu to Tokyo Narita (NRT) & Haneda (HND) flights on Nepal Airlines, ANA, JAL & Cathay Pacific. Student & SSW work fares with extra baggage.',
     h1: 'Kathmandu to Tokyo Flights (KTM → NRT / HND)',
@@ -299,7 +299,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'kathmandu-to-dubai',
-    titleTag: 'Kathmandu to Dubai Flights (KTM–DXB) — Nepal Airlines, Flydubai, Emirates & Air Arabia',
+    titleTag: 'Kathmandu to Dubai Flights (KTM–DXB) | Nepal Flight Hub',
     metaDescription:
       'Find competitive Kathmandu to Dubai (DXB) & Sharjah (SHJ) flight fares on Nepal Airlines, Flydubai, Emirates & Air Arabia plus UAE tourist visa help.',
     h1: 'Kathmandu to Dubai Flights (KTM → DXB)',
@@ -338,7 +338,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'kathmandu-to-doha',
-    titleTag: 'Kathmandu to Doha Flights (KTM–DOH) — Qatar Airways & Himalaya Airlines',
+    titleTag: 'Kathmandu to Doha Flights (KTM–DOH) | Nepal Flight Hub',
     metaDescription:
       'Compare Kathmandu (KTM) to Doha Hamad Airport (DOH) direct flights on Qatar Airways and Himalaya Airlines for Qatar work & global transit.',
     h1: 'Kathmandu to Doha Flights (KTM → DOH)',
@@ -370,7 +370,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'kathmandu-to-london',
-    titleTag: 'Kathmandu to London Flights (KTM–LHR) — UK Student & Visitor Fares | Nepal Flight Hub',
+    titleTag: 'Kathmandu to London Flights (KTM–LHR) | Nepal Flight Hub',
     metaDescription:
       'Book Kathmandu (KTM) to London Heathrow (LHR) & Manchester flights on Qatar Airways, Turkish Airlines & Air India with student baggage & UK visa support.',
     h1: 'Kathmandu to London Flights (KTM → LHR)',
@@ -402,7 +402,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'kathmandu-to-kuala-lumpur',
-    titleTag: 'Kathmandu to Kuala Lumpur Flights (KTM–KUL) — Malaysia, Batik, Nepal Airlines',
+    titleTag: 'Kathmandu to Kuala Lumpur Flights (KUL) | Nepal Flight Hub',
     metaDescription:
       'Compare Kathmandu to Kuala Lumpur (KUL) direct flights across Nepal Airlines, Himalaya Airlines, Malaysia Airlines & Batik Air Malaysia. Call +977 9857619999.',
     h1: 'Kathmandu to Kuala Lumpur Flights (KTM → KUL)',
@@ -432,7 +432,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'kathmandu-to-delhi',
-    titleTag: 'Kathmandu to New Delhi Flights (KTM–DEL) — Nepal Airlines, Air India & IndiGo',
+    titleTag: 'Kathmandu to New Delhi Flights (KTM–DEL) | Nepal Flight Hub',
     metaDescription:
       'Book direct Kathmandu to New Delhi (DEL) flights on Air India, IndiGo & Nepal Airlines. Lowest same-day & round-trip fares for medical, business & transit travel.',
     h1: 'Kathmandu to New Delhi Flights (KTM → DEL)',
@@ -464,7 +464,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'pokhara-to-kathmandu',
-    titleTag: 'Pokhara to Kathmandu Flights (PKR–KTM) — Daily Buddha, Yeti & Shree | Nepal Flight Hub',
+    titleTag: 'Pokhara to Kathmandu Flights (PKR–KTM) | Nepal Flight Hub',
     metaDescription:
       'Book Pokhara International Airport (PKR) to Kathmandu (KTM) return flights across Buddha Air, Yeti & Shree Airlines. Instant PNR & Kushma/Parbat transfer support.',
     h1: 'Pokhara to Kathmandu Flights (PKR → KTM)',
@@ -496,7 +496,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'kathmandu-to-biratnagar',
-    titleTag: 'Kathmandu to Biratnagar Flights (KTM–BIR) — Buddha, Yeti & Shree | Nepal Flight Hub',
+    titleTag: 'Kathmandu to Biratnagar Flights (BIR) | Nepal Flight Hub',
     metaDescription:
       'Book live Kathmandu (KTM) to Biratnagar (BIR) flights across Buddha Air, Yeti Airlines & Shree Airlines. Corporate, family & festive tickets with eSewa/Khalti.',
     h1: 'Kathmandu to Biratnagar Flights (KTM → BIR)',
@@ -526,7 +526,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'kathmandu-to-nepalgunj',
-    titleTag: 'Kathmandu to Nepalgunj Flights (KTM–KEP) — West Nepal Gateway | Nepal Flight Hub',
+    titleTag: 'Kathmandu to Nepalgunj Flights (KTM–KEP) | Nepal Flight Hub',
     metaDescription:
       'Compare Kathmandu (KTM) to Nepalgunj (KEP) domestic flights on Buddha Air, Yeti & Shree Airlines. Gateway to Bardia, Surkhet, Dolpa & Humla.',
     h1: 'Kathmandu to Nepalgunj Flights (KTM → KEP)',
@@ -556,7 +556,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'kathmandu-to-dhangadhi',
-    titleTag: 'Kathmandu to Dhangadhi Flights (KTM–DHI) — Far-West Nepal Fares | Nepal Flight Hub',
+    titleTag: 'Kathmandu to Dhangadhi Flights (KTM–DHI) | Nepal Flight Hub',
     metaDescription:
       'Book Kathmandu (KTM) to Dhangadhi (DHI) domestic flights on Buddha Air & Shree Airlines. Instant confirmation for Kailali, Dadeldhura & Api Himal trips.',
     h1: 'Kathmandu to Dhangadhi Flights (KTM → DHI)',
@@ -586,7 +586,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'kathmandu-to-janakpur',
-    titleTag: 'Kathmandu to Janakpur Flights (KTM–JKR) — Mithila & Janaki Temple | Nepal Flight Hub',
+    titleTag: 'Kathmandu to Janakpur Flights (KTM–JKR) | Nepal Flight Hub',
     metaDescription:
       'Book Kathmandu (KTM) to Janakpur (JKR) flights on Buddha Air & Yeti Airlines. Quick 25-minute pilgrimage, business & family airfares with instant PNR.',
     h1: 'Kathmandu to Janakpur Flights (KTM → JKR)',
@@ -616,7 +616,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'kathmandu-to-bharatpur',
-    titleTag: 'Kathmandu to Bharatpur / Chitwan Flights (KTM–BHR) | Nepal Flight Hub',
+    titleTag: 'Kathmandu to Bharatpur / Chitwan Flights | Nepal Flight Hub',
     metaDescription:
       'Book Kathmandu (KTM) to Bharatpur (BHR) flights for Chitwan National Park & Narayangadh. 20-minute direct Buddha Air departures & safari transfers.',
     h1: 'Kathmandu to Bharatpur / Chitwan Flights (KTM → BHR)',
@@ -646,7 +646,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'kathmandu-to-melbourne',
-    titleTag: 'Kathmandu to Melbourne Flights (KTM–MEL) — 40kg Student Fares | Nepal Flight Hub',
+    titleTag: 'Kathmandu to Melbourne 40kg Student Fares | Nepal Flight Hub',
     metaDescription:
       'Book Kathmandu to Melbourne (MEL) flights with 40kg–46kg student baggage & parent visitor fares on Singapore, Malaysia, Cathay & Qatar Airways. Pay NPR/AUD/Wise.',
     h1: 'Kathmandu to Melbourne Flights (KTM → MEL)',
@@ -676,7 +676,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'kathmandu-to-seoul',
-    titleTag: 'Kathmandu to Seoul Flights (KTM–ICN) — Korean Air Direct & EPS/Student | Nepal Flight Hub',
+    titleTag: 'Kathmandu to Seoul Flights (KTM–ICN) | Nepal Flight Hub',
     metaDescription:
       'Book Kathmandu to Seoul Incheon (ICN) flights via direct Korean Air or 1-stop Asian carriers. EPS worker, student & transit-safe fares with 24/7 support.',
     h1: 'Kathmandu to Seoul Flights (KTM → ICN)',
@@ -706,7 +706,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
   {
     slug: 'kathmandu-to-toronto',
-    titleTag: 'Kathmandu to Toronto Flights (KTM–YYZ) — Transit-Safe Canada Fares | Nepal Flight Hub',
+    titleTag: 'Kathmandu to Toronto Flights (KTM–YYZ) | Nepal Flight Hub',
     metaDescription:
       'Book Kathmandu to Toronto Pearson (YYZ) flights via Doha, Dubai, London or Asian hubs avoiding US transit visa traps. Student, PR & Super Visa fares.',
     h1: 'Kathmandu to Toronto Flights (KTM → YYZ)',

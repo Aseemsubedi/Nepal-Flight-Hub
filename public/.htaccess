@@ -1,3 +1,5 @@
+DirectorySlash Off
+DirectoryIndex index.html
 RewriteEngine On
 
 # Force HTTPS and canonical non-www domain (https://nepalflighthub.com)
@@ -5,7 +7,16 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\.nepalflighthub\.com$ [NC]
 RewriteRule ^ https://nepalflighthub.com%{REQUEST_URI} [L,R=301]
 
-# Serve existing files and pre-rendered route directories; fallback unknown paths cleanly
+# Redirect accidental trailing slash (except root "/") to canonical non-slash URL
+RewriteCond %{REQUEST_URI} ^(.+)/$
+RewriteRule ^ https://nepalflighthub.com%1 [L,R=301]
+
+# Serve pre-rendered flat HTML files directly without directory trailing-slash 301
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ /$1.html [L]
+
+# Fallback unknown paths to SPA index.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ /index.html [L]

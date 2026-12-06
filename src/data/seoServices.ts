@@ -26,7 +26,7 @@ export const VISA_ASSISTANCE_SEO_PAGES: VisaAssistanceSeo[] = [
   {
     slug: 'australia',
     country: 'Australia',
-    titleTag: 'Australia Visa Assistance Nepal — Subclass 600 Tourist & Student Support | Nepal Flight Hub',
+    titleTag: 'Australia Visa Assistance Nepal | Nepal Flight Hub',
     metaDescription:
       'Step-by-step Australia Tourist (Subclass 600) & Student Visa guidance from Nepal. Document checklist review, sponsorship letter help, OSHC/OVHC & 40kg student flights. +977 9857619999.',
     h1: 'Australia Visa Assistance from Nepal (Tourist, Visitor & Student)',
@@ -64,7 +64,7 @@ export const VISA_ASSISTANCE_SEO_PAGES: VisaAssistanceSeo[] = [
   {
     slug: 'japan',
     country: 'Japan',
-    titleTag: 'Japan Visa Assistance Nepal — Tourist, Dependent & Certificate of Eligibility | Nepal Flight Hub',
+    titleTag: 'Japan Visa Assistance Nepal | Nepal Flight Hub',
     metaDescription:
       'Japan Tourist, Family Visit & Dependent visa documentation guidance from Nepal. VFS Japan appointment, COE review, flight itinerary & NRT/HND airfares. +977 9857619999.',
     h1: 'Japan Visa Assistance from Nepal (Tourist, Dependent & COE)',
@@ -102,7 +102,7 @@ export const VISA_ASSISTANCE_SEO_PAGES: VisaAssistanceSeo[] = [
   {
     slug: 'uk',
     country: 'United Kingdom',
-    titleTag: 'UK Visa Assistance Nepal — Standard Visitor, Graduation & Student Guidance | Nepal Flight Hub',
+    titleTag: 'UK Visa Assistance Nepal | Nepal Flight Hub',
     metaDescription:
       'UK Standard Visitor, Family/Graduation Visit & Student visa guidance from Nepal. Document checks, VFS UK biometrics, travel cover & LHR/MAN airfares. +977 9857619999.',
     h1: 'UK Visa Assistance from Nepal (Standard Visitor & Family Travel)',
@@ -135,7 +135,7 @@ export const VISA_ASSISTANCE_SEO_PAGES: VisaAssistanceSeo[] = [
   {
     slug: 'schengen',
     country: 'Schengen / Europe',
-    titleTag: 'Schengen Europe Visa Assistance Nepal — Itinerary, Insurance & VFS Filing | Nepal Flight Hub',
+    titleTag: 'Schengen Europe Visa Help Nepal | Nepal Flight Hub',
     metaDescription:
       'Schengen Tourist & Family Visit visa assistance from Nepal (Germany, France, Portugal, Netherlands, Switzerland). Mandatory €30,000 insurance, itinerary & VFS help.',
     h1: 'Schengen / Europe Visa Assistance from Nepal',
@@ -168,7 +168,7 @@ export const VISA_ASSISTANCE_SEO_PAGES: VisaAssistanceSeo[] = [
   {
     slug: 'usa',
     country: 'United States (USA)',
-    titleTag: 'USA Visa Assistance Nepal — B1/B2 Visitor, DS-160 & Flight Planning | Nepal Flight Hub',
+    titleTag: 'USA Visa Guidance Nepal (B1/B2 & F1) | Nepal Flight Hub',
     metaDescription:
       'Guidance for Nepali travelers applying for USA B1/B2 Visitor, Parent Visit & F1 Student travel: DS-160 prep review, itinerary planning & US flights.',
     h1: 'USA Visa Guidance & Travel Support from Nepal (B1/B2 & F1 Travel)',
@@ -199,7 +199,7 @@ export const VISA_ASSISTANCE_SEO_PAGES: VisaAssistanceSeo[] = [
   {
     slug: 'canada',
     country: 'Canada',
-    titleTag: 'Canada Visitor & Student Visa Support Nepal — IRCC Checklist & Flights | Nepal Flight Hub',
+    titleTag: 'Canada Visitor & Student Visa Help | Nepal Flight Hub',
     metaDescription:
       'Canada Visitor Visa, Super Visa & Student travel support from Nepal. IRCC document checklist, travel insurance & KTM to Toronto/Vancouver flights.',
     h1: 'Canada Visa & Travel Support from Nepal (Visitor, Super Visa & Study)',
@@ -231,7 +231,7 @@ export const VISA_ASSISTANCE_SEO_PAGES: VisaAssistanceSeo[] = [
   {
     slug: 'uae',
     country: 'UAE / Dubai',
-    titleTag: 'Dubai & UAE Tourist Visa from Nepal — 30 & 60 Day Fast Processing | Nepal Flight Hub',
+    titleTag: 'Dubai & UAE Tourist Visa Nepal | Nepal Flight Hub',
     metaDescription:
       'Apply for 30-day & 60-day Dubai / UAE Tourist Visas from Nepal along with KTM–DXB/SHJ/AUH roundtrip flights and Dubai holiday packages. +977 9857619999.',
     h1: 'UAE / Dubai Tourist Visa Assistance from Nepal (30 & 60 Days)',
@@ -261,7 +261,7 @@ export const VISA_ASSISTANCE_SEO_PAGES: VisaAssistanceSeo[] = [
   {
     slug: 'thailand',
     country: 'Thailand & Singapore',
-    titleTag: 'Thailand & Singapore Tourist Visa Nepal — Fast Holiday & E-Visa Help | Nepal Flight Hub',
+    titleTag: 'Thailand & Singapore Visa Nepal | Nepal Flight Hub',
     metaDescription:
       'Thailand & Singapore tourist visa assistance from Nepal with Kathmandu–Bangkok/Singapore airfares, hotel vouchers & tour packages. +977 9857619999.',
     h1: 'Thailand & Singapore Tourist Visa Assistance from Nepal',
@@ -311,7 +311,7 @@ const TREK_SEO_EXTRAS: Record<
   >
 > = {
   'kokhe-danda': {
-    titleTag: 'Kokhe Danda Trek (5 Days) — Parbat Homestay & Dhaulagiri Views | Nepal Flight Hub',
+    titleTag: 'Kokhe Danda Trek (5 Days) | Nepal Flight Hub',
     metaDescription:
       'Book the 5-Day Kokhe Danda Trek from Kushma, Parbat or Pokhara ($350). Magar village homestays, Lespar culture, Dhaulagiri & Annapurna views + permits arranged.',
     bestSeason: 'Mar–May (Rhododendron bloom) & Sep–Dec (Crystal skies)',
@@ -334,7 +334,7 @@ const TREK_SEO_EXTRAS: Record<
     ],
   },
   'khopra-ridge': {
-    titleTag: 'Khopra Ridge Trek (8 Days) — Offbeat Annapurna & Khayer Lake | Nepal Flight Hub',
+    titleTag: 'Khopra Ridge Trek (8 Days) | Nepal Flight Hub',
     metaDescription:
       '8-Day Khopra Danda Ridge Trek from Pokhara & Parbat ($590). Quiet panoramic trails facing Dhaulagiri, Khayer Lake side trip, ACAP/TIMS permits & Pokhara transfers.',
     bestSeason: 'Feb–May & Sep–Dec',
@@ -357,7 +357,7 @@ const TREK_SEO_EXTRAS: Record<
     ],
   },
   'api-himal': {
-    titleTag: 'Api Himal Base Camp Trek (14 Days) — Far-West Nepal Expedition | Nepal Flight Hub',
+    titleTag: 'Api Himal Base Camp Trek (14 Days) | Nepal Flight Hub',
     metaDescription:
       '14-Day Api Himal Base Camp Trek in Darchula ($1,200). Includes Kathmandu–Dhangadhi flight coordination, permits, experienced expedition guide & camp logistics.',
     bestSeason: 'Apr–Jun & Sep–Nov',
@@ -379,7 +379,7 @@ const TREK_SEO_EXTRAS: Record<
     ],
   },
   'mardi-himal': {
-    titleTag: 'Mardi Himal Trek (5 Days) — Fishtail Ridge & High Camp | Nepal Flight Hub',
+    titleTag: 'Mardi Himal Trek (5 Days) | Nepal Flight Hub',
     metaDescription:
       'Book a 5-Day Mardi Himal Trek from Pokhara ($360). Close-up Machhapuchhre Fishtail ridge views, High Camp teahouses, ACAP/TIMS permits & Kathmandu flights.',
     bestSeason: 'Year-round except peak monsoon (Best: Oct–Dec & Mar–May)',
@@ -401,7 +401,7 @@ const TREK_SEO_EXTRAS: Record<
     ],
   },
   'poon-hill-4d': {
-    titleTag: '4 Days Poon Hill & Lespar Homestay Trek — Scenic Parbat Trail | Nepal Flight Hub',
+    titleTag: '4 Days Poon Hill & Lespar Trek | Nepal Flight Hub',
     metaDescription:
       '4-Day Poon Hill Trek featuring Lespar village homestay in Parbat ($280). Rhododendron forests, Annapurna & Dhaulagiri sunrise, guide & Pokhara/Kushma jeep.',
     bestSeason: 'Feb–May & Sep–Dec (Great winter trek too)',
@@ -423,7 +423,7 @@ const TREK_SEO_EXTRAS: Record<
     ],
   },
   'muldai-viewpoint': {
-    titleTag: 'Muldai Viewpoint Trek (6 Days) — Muldai, Poon Hill & Kokhe Danda | Nepal Flight Hub',
+    titleTag: 'Muldai Viewpoint Trek (6 Days) | Nepal Flight Hub',
     metaDescription:
       '6-Day Muldai Viewpoint, Poon Hill & Kokhe Danda Combo Trek ($420). Three panoramic Himalayan peaks in one guided Parbat–Annapurna journey.',
     bestSeason: 'Mar–May & Sep–Dec',
@@ -445,7 +445,7 @@ const TREK_SEO_EXTRAS: Record<
     ],
   },
   'short-kokhe-danda': {
-    titleTag: '3-Day Kokhe Danda Short Hike — Weekend Parbat Ridge Trek | Nepal Flight Hub',
+    titleTag: '3-Day Kokhe Danda Short Hike | Nepal Flight Hub',
     metaDescription:
       'Short 3-Day Kokhe Danda Hike from Kushma & Pokhara ($240). Ideal weekend Himalayan ridge hike with rhododendron trails, homestay meals & local guide.',
     bestSeason: 'All Spring, Autumn & Clear Winter Weekends',
@@ -466,7 +466,7 @@ const TREK_SEO_EXTRAS: Record<
     ],
   },
   'multiple-viewpoints': {
-    titleTag: 'Multiple Viewpoints Trek (14 Days) — Grand Annapurna Ridge Circuit | Nepal Flight Hub',
+    titleTag: 'Multiple Viewpoints Trek (14 Days) | Nepal Flight Hub',
     metaDescription:
       '14-Day Multiple Viewpoints Trek ($999) linking Kokhe Danda, Poon Hill, Muldai Peak, Khopra Danda & Annapurna panoramas up to 4,600 m.',
     bestSeason: 'Mar–May & Sep–Nov',
@@ -487,7 +487,7 @@ const TREK_SEO_EXTRAS: Record<
     ],
   },
   'annapurna-base-camp': {
-    titleTag: 'Annapurna Base Camp Trek (10 Days) — ABC Sanctuary & Flights | Nepal Flight Hub',
+    titleTag: 'Annapurna Base Camp Trek (10 Days) | Nepal Flight Hub',
     metaDescription:
       '10-Day Annapurna Base Camp (ABC 4,130 m) Trek ($700). Includes teahouses, Jhinu hot springs, ACAP/TIMS permits & seamless Kathmandu–Pokhara airfare.',
     bestSeason: 'Mar–May & Sep–Dec',
@@ -508,7 +508,7 @@ const TREK_SEO_EXTRAS: Record<
     ],
   },
   'annapurna-circuit': {
-    titleTag: 'Annapurna Circuit Trek (12 Days) — Thorong La Pass & Jomsom | Nepal Flight Hub',
+    titleTag: 'Annapurna Circuit Trek (12 Days) | Nepal Flight Hub',
     metaDescription:
       '12-Day Annapurna Circuit Trek over Thorong La Pass (5,416 m) ending in Muktinath & Jomsom ($799). Includes guide, permits & Jomsom–Pokhara flight options.',
     bestSeason: 'Mar–May & Oct–Nov',
@@ -569,7 +569,7 @@ const VACATION_SEO_EXTRAS: Record<
   >
 > = {
   'pokhara-mustang': {
-    titleTag: 'Pokhara, Kushma & Mustang Tour Package (4N/5D) — NPR 24,500 | Nepal Flight Hub',
+    titleTag: 'Pokhara, Kushma & Mustang Tour (4N/5D) | Nepal Flight Hub',
     metaDescription:
       'Explore Pokhara, Kushma Skywalk/Bungee & Jomsom–Muktinath from NPR 24,500 ($185). Private Scorpio via Kaligandaki Corridor, boutique hotels & darshan help.',
     durationSummary: '4 Nights / 5 Days',
@@ -599,7 +599,7 @@ const VACATION_SEO_EXTRAS: Record<
     ],
   },
   'serene-thailand': {
-    titleTag: 'Thailand Tour Package from Nepal (5N/6D) — Bangkok & Pattaya NPR 64,900 | Nepal Flight Hub',
+    titleTag: 'Thailand Tour Package from Nepal (5N/6D) | Nepal Flight Hub',
     metaDescription:
       '5N/6D Bangkok & Pattaya package from Nepal starting NPR 64,900 ($489). Includes KTM–BKK flights, Thailand visa assistance, Coral Island tour & Chao Phraya cruise.',
     durationSummary: '5 Nights / 6 Days',
@@ -629,7 +629,7 @@ const VACATION_SEO_EXTRAS: Record<
     ],
   },
   'dubai-abu-dhabi': {
-    titleTag: 'Dubai & Abu Dhabi Holiday Package from Nepal (5N/6D) — NPR 109,000 | Nepal Flight Hub',
+    titleTag: 'Dubai & Abu Dhabi Tour from Nepal | Nepal Flight Hub',
     metaDescription:
       '5N/6D Dubai & Abu Dhabi Escape from Nepal (NPR 109,000 / $825). Includes UAE Tourist Visa, Desert Safari BBQ, Burj Khalifa, Marina Cruise & Sheikh Zayed Mosque.',
     durationSummary: '5 Nights / 6 Days',
@@ -658,7 +658,7 @@ const VACATION_SEO_EXTRAS: Record<
     ],
   },
   'tropical-bali': {
-    titleTag: 'Bali Holiday Package from Nepal (5N/6D) — Kuta & Ubud NPR 89,500 | Nepal Flight Hub',
+    titleTag: 'Bali Holiday Package from Nepal (5N/6D) | Nepal Flight Hub',
     metaDescription:
       '5N/6D Bali Honeymoon & Family Package from Nepal (NPR 89,500 / $675). Includes Nusa Penida island trip, Uluwatu Kecak sunset, Ubud rice terraces & private driver.',
     durationSummary: '5 Nights / 6 Days',
@@ -687,7 +687,7 @@ const VACATION_SEO_EXTRAS: Record<
     ],
   },
   'kathmandu-everest': {
-    titleTag: 'Kathmandu & Everest Mountain Flight Package (3N/4D) — NPR 32,000 | Nepal Flight Hub',
+    titleTag: 'Kathmandu & Everest Flight Tour (3N/4D) | Nepal Flight Hub',
     metaDescription:
       '3N/4D Kathmandu Heritage & Morning Everest Scenic Flight package (NPR 32,000 / $240). Guaranteed window seat mountain flight + Pashupatinath, Boudhanath & Nagarkot.',
     durationSummary: '3 Nights / 4 Days',
