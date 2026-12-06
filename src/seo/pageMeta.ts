@@ -15,7 +15,7 @@ import {
   getVisaBySlug,
 } from '../data/seoServices';
 import { TRAVEL_GUIDES, getGuideBySlug } from '../data/guidesData';
-import { buildStructuredDataGraph } from './structuredData';
+import { buildGlobalEntityNodes, buildStructuredDataGraph } from './structuredData';
 
 const SITE_URL = `https://${BRAND.domain}`;
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
@@ -30,6 +30,27 @@ export interface PageMetaInfo {
 }
 
 function serializeJson(data: unknown): string {
+  if (
+    typeof data === 'object' &&
+    data !== null &&
+    '@graph' in data &&
+    Array.isArray((data as { '@graph': unknown[] })['@graph'])
+  ) {
+    const graph = (data as { '@graph': unknown[] })['@graph'];
+    const hasOrg = graph.some(
+      (node) =>
+        typeof node === 'object' &&
+        node !== null &&
+        '@id' in node &&
+        (node as { '@id'?: string })['@id'] === `${SITE_URL}/#organization`,
+    );
+    if (!hasOrg) {
+      return JSON.stringify({
+        ...(data as Record<string, unknown>),
+        '@graph': [...buildGlobalEntityNodes(), ...graph],
+      }).replace(/</g, '\\u003c');
+    }
+  }
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 

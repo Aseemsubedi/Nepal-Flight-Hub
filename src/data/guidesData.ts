@@ -173,6 +173,115 @@ export const TRAVEL_GUIDES: TravelGuide[] = [
       },
     ],
   },
+  {
+    slug: 'kushma-parbat-to-pokhara-mustang-travel-guide',
+    category: 'Gandaki & Parbat Guide',
+    readTime: '4 min read',
+    publishedDate: '2026-12-06',
+    titleTag: 'Kushma, Parbat & Pokhara Travel Guide | Nepal Flight Hub',
+    metaDescription:
+      'Local travel guide from Kushma 05, Parbat: Pokhara Airport (PKR) cab transfers, Jomsom flights & 4WD Muktinath jeep backup, plus Kokhe Danda treks.',
+    h1: 'Kushma, Parbat & Pokhara Airport Travel Guide: Flights, Jomsom & Muktinath',
+    excerpt:
+      'Headquartered in Kushma 05, Parbat, Nepal Flight Hub coordinates Pokhara International Airport (PKR) transfers, Jomsom mountain flights, 4WD Muktinath jeeps, and local Magar village treks.',
+    sections: [
+      {
+        heading: 'How Far Is Kushma, Parbat from Pokhara International Airport (PKR)?',
+        paragraphs: [
+          'Kushma Bazaar (Parbat District headquarters) sits roughly 55–60 km west of Pokhara along the Mid-Hill / Pokhara–Baglung highway — typically 1.5 to 2 hours by private car or Scorpio jeep.',
+          'When you fly Kathmandu → Pokhara (25 minutes nonstop on Buddha Air, Yeti Airlines, or Shree Airlines), Nepal Flight Hub can pair your flight with direct airport pickup straight to Kushma, Baglung, Beni, or the Kaligandaki Corridor.',
+        ],
+      },
+      {
+        heading: 'Pokhara to Jomsom Flights vs. 4WD Scorpio Road Backup',
+        paragraphs: [
+          'Morning STOL flights from Pokhara (PKR) to Jomsom (JMO) take just 20 minutes, but frequently pause after 10:00 AM when valley winds strengthen.',
+          'Because our desk sits directly on the Pokhara–Kushma–Beni–Jomsom route, we arrange seamless 4WD Scorpio backups to Muktinath and Kagbeni whenever mountain weather delays flights.',
+        ],
+        bullets: [
+          'Weekend Local Treks: 3-Day Kokhe Danda Hike and 5-Day Kokhe Danda Trek with Lespar Magar homestays.',
+          'Adventure Stopovers: Kushma Cliff Bungee, Skywalk & Longest Suspension Bridge stopover on Mustang tours.',
+          'In-Person Support: Visit our Kushma 05, Parbat office or call +977 9857619999 anytime.',
+        ],
+      },
+    ],
+    keyTakeaways: [
+      'Kathmandu to Pokhara takes 25 mins by air + ~1.5–2h private cab to Kushma, Parbat.',
+      'Always book early-morning (06:15–09:00 AM) Pokhara–Jomsom flight slots.',
+      'Local Kushma headquarters ensures instant 4WD road backup if Jomsom weather shifts.',
+    ],
+    relatedLinks: [
+      { label: 'Kathmandu to Pokhara Flights', path: '/flights/kathmandu-to-pokhara' },
+      { label: 'Pokhara to Jomsom Flights', path: '/flights/pokhara-to-jomsom' },
+      { label: 'Kokhe Danda Trek (5 Days)', path: '/treks/kokhe-danda' },
+      { label: 'Pokhara, Kushma & Mustang Tour', path: '/vacations/pokhara-mustang' },
+    ],
+    faqs: [
+      {
+        question: 'Where is Nepal Flight Hub located in Parbat?',
+        answer:
+          'Nepal Flight Hub (operated by Aseem & Consulting Pvt. Ltd.) is located in Kushma 05, Parbat, Gandaki Province, Nepal, with 24/7 phone & WhatsApp ticketing on +977 9857619999.',
+      },
+      {
+        question: 'Can you arrange direct pickup from Pokhara Airport to Kushma or Baglung?',
+        answer:
+          'Yes. We coordinate private cars, Scorpios, and group Hiace vans directly at Pokhara International Airport (PKR) timed to your Kathmandu flight landing.',
+      },
+    ],
+  },
+  {
+    slug: 'transit-visa-rules-for-nepali-passports',
+    category: 'Transit & Visa Rules',
+    readTime: '4 min read',
+    publishedDate: '2026-12-06',
+    titleTag: 'Transit Visa Rules for Nepali Passports | Nepal Flight Hub',
+    metaDescription:
+      'Essential transit visa guide for Nepali passport holders flying to Australia, Canada, UK, Japan & Europe via Doha, Dubai, Singapore, KUL, HKG & US hubs.',
+    h1: 'Transit Visa Rules for Nepali Passports: How to Avoid Airport Boarding Denial',
+    excerpt:
+      'Holding a valid visa for Canada, Australia, or Europe does not guarantee trouble-free layovers. Understanding airside single-PNR transit rules saves Nepali flyers from surprise airport denial.',
+    sections: [
+      {
+        heading: 'When Do Nepali Passport Holders Usually Avoid a Transit Visa?',
+        paragraphs: [
+          'When flying on a single connected PNR (same airline or official partner itinerary) where bags are checked through to your final destination and you remain inside the international airside transit zone without clearing immigration, many major hubs allow smooth transit subject to airline rules and layover limits.',
+        ],
+        bullets: [
+          'Middle East Hubs (Doha DOH, Dubai DXB, Abu Dhabi AUH, Istanbul IST): Popular single-PNR airside connections for Europe, UK, USA & Canada.',
+          'Asian Hubs (Singapore SIN, Kuala Lumpur KUL, Hong Kong HKG): Widely used 1-stop connections for Australia, Japan & South Korea (verify carrier airside transit rules and max layover hours before ticketing).',
+        ],
+      },
+      {
+        heading: 'Common Layover Traps Automated Sites Still Sell',
+        paragraphs: [
+          'Automated flight portals often combine two separate airlines or route Canada/UK travelers through US airports (requiring a US C-1 transit visa even for airside connections) or split London Gatwick/Heathrow airport transfers requiring a UK transit visa.',
+          'Before issuing any ticket, our travel desk verifies your passport, destination visa, single-PNR baggage through-check, and layover rules.',
+        ],
+      },
+    ],
+    keyTakeaways: [
+      'Never buy a Kathmandu–Canada flight with a US stopover unless you already hold a valid US visa.',
+      'Avoid separate-ticket "self-transfer" layovers that force you through foreign immigration to re-check bags.',
+      'Always verify carrier-specific airside transit rules with a real advisor before paying.',
+    ],
+    relatedLinks: [
+      { label: 'Kathmandu to Toronto Transit-Safe Flights', path: '/flights/kathmandu-to-toronto' },
+      { label: 'Kathmandu to Sydney 40kg Student Fares', path: '/flights/kathmandu-to-sydney' },
+      { label: 'Visa Assistance Desk', path: '/visa-assistance' },
+    ],
+    faqs: [
+      {
+        question: 'Do Nepali passport holders need a transit visa in the USA when flying to Canada?',
+        answer:
+          'Yes — all travelers transiting through US airports generally require a valid US visa (such as C-1 or B1/B2). Flying via Doha, Dubai, Abu Dhabi, or Istanbul on a single PNR avoids US transit.',
+      },
+      {
+        question: 'What is a "self-transfer" flight risk for Nepali travelers?',
+        answer:
+          'A self-transfer splits two unrelated tickets, forcing you to pass immigration and re-check luggage at the layover airport — which is normally not permitted without a visa for that transit country.',
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): TravelGuide | undefined {
