@@ -1,0 +1,481 @@
+.vacations-section {
+  padding: 20px 0 34px;
+}
+
+.vacations-header-row,
+.treks-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.vacations-title {
+  font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+  font-weight: 700;
+  color: var(--color-navy-primary);
+  margin: 0;
+}
+
+.vacations-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.carousel-nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 150ms ease-out;
+}
+
+.carousel-arrow:active {
+  scale: 0.94;
+}
+
+.carousel-arrow-prev {
+  background-color: var(--color-navy-primary);
+}
+
+.carousel-arrow-next {
+  background-color: var(--color-orange-bright);
+}
+
+.packages-scroller {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 2px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-navy-primary) transparent;
+}
+
+.package-card {
+  flex: 0 0 calc((100% - 36px) / 3);
+  min-width: 295px;
+  scroll-snap-align: start;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out, border-color 200ms ease-out;
+}
+
+.package-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-navy-primary);
+  box-shadow: 0 12px 24px rgba(0, 26, 58, 0.12);
+}
+
+.package-img-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--color-surface-tabs);
+}
+
+.package-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 360ms ease-out;
+}
+
+.package-card:hover .package-img-wrap img {
+  transform: scale(1.04);
+}
+
+.package-img-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 26, 58, 0.12) 0%, rgba(0, 26, 58, 0) 45%, rgba(0, 26, 58, 0.42) 100%);
+  pointer-events: none;
+}
+
+.package-rating-pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(0, 26, 58, 0.82);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.package-card-body {
+  padding: 15px 16px 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.package-name {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--color-navy-primary);
+  margin: 0 0 8px;
+}
+
+.package-breakdown {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  color: var(--color-text-body);
+}
+
+.package-breakdown strong {
+  color: var(--color-orange-text);
+  font-weight: 600;
+}
+
+.package-pin {
+  color: var(--color-orange-primary);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.package-highlight-line {
+  margin: 0 0 14px;
+  font-size: 0.81rem;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.package-footer-row {
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.package-price-block {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.package-price-label {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+.package-price-value {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--color-navy-primary);
+}
+
+.package-price-usd {
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+}
+
+.package-offer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  background-color: var(--color-orange-bright);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.77rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.package-offer-btn:hover {
+  background-color: var(--color-orange-hover);
+}
+
+/* Nepal Section: Featured Treks */
+.treks-subsection {
+  margin-top: 28px;
+  padding: 22px;
+  background-color: var(--color-surface-callout-blue);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.treks-title {
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 700;
+  color: var(--color-navy-primary);
+  margin: 0;
+}
+
+.treks-controls-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.treks-filter-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 4px;
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+
+.trek-filter-btn {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.trek-filter-btn.is-active {
+  background-color: var(--color-navy-primary);
+  color: #ffffff;
+}
+
+.treks-scroller {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 2px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-navy-primary) transparent;
+}
+
+.trek-card {
+  flex: 0 0 calc((100% - 28px) / 3);
+  min-width: 280px;
+  scroll-snap-align: start;
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.trek-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-orange-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.trek-img-wrap {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--color-surface-tabs);
+}
+
+.trek-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 360ms ease-out;
+}
+
+.trek-card:hover .trek-img-wrap img {
+  transform: scale(1.04);
+}
+
+.trek-img-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 26, 58, 0.25) 0%,
+    rgba(0, 26, 58, 0) 50%,
+    rgba(0, 26, 58, 0.5) 100%
+  );
+  pointer-events: none;
+}
+
+.trek-diff-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+.trek-diff-badge.is-easy {
+  background-color: #ecfdf5;
+  color: var(--color-teal-accent);
+}
+
+.trek-diff-badge.is-moderate {
+  background-color: #eef4ff;
+  color: var(--color-navy-primary);
+}
+
+.trek-diff-badge.is-challenging {
+  background-color: #fff2ec;
+  color: var(--color-orange-text);
+}
+
+.trek-elev-pill {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(0, 26, 58, 0.8);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.trek-card-body {
+  padding: 15px 16px 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trek-name {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--color-navy-primary);
+}
+
+.trek-subtitle {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--color-text-secondary);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.trek-card-footer {
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trek-price {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--color-navy-primary);
+  white-space: nowrap;
+}
+
+.trek-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-orange-bright);
+  color: #ffffff;
+  font-size: 0.77rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+
+.trek-view-btn:hover {
+  background-color: var(--color-orange-hover);
+}
+
+.vacations-inline-link {
+  color: var(--color-orange-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vacations-inline-link:hover {
+  text-decoration: underline;
+}
+
+.package-name a,
+.trek-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.package-name a:hover,
+.trek-name a:hover {
+  color: var(--color-orange-text);
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .package-card,
+  .trek-card {
+    flex: 0 0 calc((100% - 18px) / 2);
+  }
+}
+
+@media (max-width: 640px) {
+  .treks-subsection {
+    padding: 16px;
+  }
+
+  .package-card,
+  .trek-card {
+    flex: 0 0 86%;
+    min-width: 260px;
+  }
+
+  .package-footer-row,
+  .trek-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .package-offer-btn,
+  .trek-view-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,128 @@
+.airport-ac-wrap {
+  position: relative;
+}
+
+.airport-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 65;
+  width: min(92vw, 370px);
+  background-color: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 16px 36px rgba(0, 26, 58, 0.22);
+  overflow: hidden;
+}
+
+.airport-region-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 9px 10px;
+  background-color: var(--color-surface-tabs);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.airport-region-chip {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background-color: #ffffff;
+  color: var(--color-text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+}
+
+.airport-region-chip:hover {
+  border-color: var(--color-navy-primary);
+  color: var(--color-navy-primary);
+}
+
+.airport-region-chip.is-active {
+  background-color: var(--color-navy-primary);
+  border-color: var(--color-navy-primary);
+  color: #ffffff;
+}
+
+.airport-count-bar {
+  padding: 5px 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background-color: #fafafa;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.airport-results-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.airport-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  cursor: pointer;
+  transition: background-color 100ms ease-out;
+}
+
+.airport-option.is-highlighted,
+.airport-option:hover {
+  background-color: var(--color-surface-callout-blue);
+}
+
+.airport-option-code {
+  min-width: 44px;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  background-color: #eef4ff;
+  color: var(--color-navy-primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.airport-option.is-highlighted .airport-option-code {
+  background-color: var(--color-orange-primary);
+  color: #ffffff;
+}
+
+.airport-option-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.airport-option-info strong {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.airport-option-info span {
+  font-size: 0.74rem;
+  color: var(--color-text-secondary);
+}
+
+.airport-empty-msg {
+  padding: 14px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 640px) {
+  .airport-dropdown {
+    width: 100%;
+  }
+}
