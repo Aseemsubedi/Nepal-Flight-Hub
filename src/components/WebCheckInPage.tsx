@@ -354,6 +354,49 @@ function SingleAirlineCheckInView({
           </div>
         </div>
 
+        <div className="seo-two-col">
+          <div className="seo-info-box">
+            <h2 className="seo-box-heading">
+              {airline.name} ({airline.code}) Airport &amp; Document Checklist
+            </h2>
+            <ul className="seo-list">
+              <li>
+                <strong>Valid ID / Passport:</strong> Carry the exact original passport (or original
+                Nepali Citizenship Certificate where permitted for domestic Nepal and direct Nepal–India
+                sectors) entered on your {airline.name} booking.
+              </li>
+              <li>
+                <strong>Baggage Drop Timing:</strong> Completing online check-in on{' '}
+                <strong>{airline.domain}</strong> saves counter time, but checked bags must still be
+                dropped before cutoff ({windowInfo.closes.toLowerCase()}).
+              </li>
+              <li>
+                <strong>Verify Your PNR Early:</strong> Entering your 6-character PNR inside Manage
+                Booking lets you confirm meal requests, seat selection, and exact checked kg limits
+                before leaving for Tribhuvan (KTM) or Pokhara (PKR) Airport.
+              </li>
+            </ul>
+          </div>
+
+          <div className="seo-info-box is-tint">
+            <h2 className="seo-box-heading">
+              Common {airline.name} Check-In &amp; Reissue Questions
+            </h2>
+            <ul className="seo-list">
+              <li>
+                <strong>Can Nepal Flight Hub complete check-in for my family?</strong> Yes — send your
+                PNR and passenger surname to {BRAND.phoneDisplay} on WhatsApp and our advisor will email
+                or WhatsApp your PDF boarding pass.
+              </li>
+              <li>
+                <strong>What if online check-in asks for visa verification at the desk?</strong> On
+                international {airline.region} itineraries, airlines often verify visas physically at
+                airport check-in before issuing final boarding passes.
+              </li>
+            </ul>
+          </div>
+        </div>
+
         {siblingAirlines.length > 0 && (
           <>
             <h2 className="seo-box-heading">More {airline.region} Airlines Web Check-In</h2>

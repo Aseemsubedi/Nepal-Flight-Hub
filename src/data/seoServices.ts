@@ -28,7 +28,7 @@ export const VISA_ASSISTANCE_SEO_PAGES: VisaAssistanceSeo[] = [
     country: 'Australia',
     titleTag: 'Australia Visa Assistance Nepal | Nepal Flight Hub',
     metaDescription:
-      'Step-by-step Australia Tourist (Subclass 600) & Student Visa guidance from Nepal. Document checklist review, sponsorship letter help, OSHC/OVHC & 40kg student flights. +977 9857619999.',
+      'Australia Tourist (600) & Student Visa help from Nepal. Document checklist, sponsorship review, OSHC & 40kg student flights. +977 9857619999.',
     h1: 'Australia Visa Assistance from Nepal (Tourist, Visitor & Student)',
     visaTypes: ['Subclass 600 Tourist / Family Sponsored', 'Subclass 500 Student File Support', 'Parent Visit'],
     processingTime: '2–5 weeks typical ImmiAccount review',
@@ -66,7 +66,7 @@ export const VISA_ASSISTANCE_SEO_PAGES: VisaAssistanceSeo[] = [
     country: 'Japan',
     titleTag: 'Japan Visa Assistance Nepal | Nepal Flight Hub',
     metaDescription:
-      'Japan Tourist, Family Visit & Dependent visa documentation guidance from Nepal. VFS Japan appointment, COE review, flight itinerary & NRT/HND airfares. +977 9857619999.',
+      'Japan Tourist, Family & Dependent visa guidance from Nepal. VFS Kathmandu appointments, COE review, itinerary & NRT flights. +977 9857619999.',
     h1: 'Japan Visa Assistance from Nepal (Tourist, Dependent & COE)',
     visaTypes: ['Short-Term Visit / Sightseeing', 'Dependent / Spouse / COE', 'Business Visit'],
     processingTime: '5–10 working days via VFS Japan Kathmandu',
@@ -104,7 +104,7 @@ export const VISA_ASSISTANCE_SEO_PAGES: VisaAssistanceSeo[] = [
     country: 'United Kingdom',
     titleTag: 'UK Visa Assistance Nepal | Nepal Flight Hub',
     metaDescription:
-      'UK Standard Visitor, Family/Graduation Visit & Student visa guidance from Nepal. Document checks, VFS UK biometrics, travel cover & LHR/MAN airfares. +977 9857619999.',
+      'UK Standard Visitor, Graduation & Student visa guidance from Nepal. Document checks, VFS biometrics, cover & LHR airfares. +977 9857619999.',
     h1: 'UK Visa Assistance from Nepal (Standard Visitor & Family Travel)',
     visaTypes: ['Standard Visitor Visa (6 Months / 2 Years)', 'Family / Graduation Visit', 'Student Route Flight & Prep'],
     processingTime: '15 working days standard after UKVI biometrics',

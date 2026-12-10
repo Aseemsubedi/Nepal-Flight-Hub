@@ -4,7 +4,6 @@ import {
   FLIGHT_ROUTE_SEO_PAGES,
   getAirlineCheckinBySlug,
   getFlightRouteBySlug,
-  isIndexableCheckinAirline,
 } from '../data/seoRoutes';
 import {
   TREK_SEO_PAGES,
@@ -19,7 +18,6 @@ import { buildGlobalEntityNodes, buildStructuredDataGraph } from './structuredDa
 
 const SITE_URL = `https://${BRAND.domain}`;
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
-const NOINDEX_ROBOTS = 'noindex, follow';
 
 export interface PageMetaInfo {
   title: string;
@@ -86,25 +84,7 @@ export function getAllPrerenderPaths(): string[] {
 }
 
 export function getSitemapPaths(): string[] {
-  return [
-    '/',
-    '/flights',
-    '/visa-assistance',
-    '/treks',
-    '/vacations',
-    '/guides',
-    '/web-check-in',
-    '/contact',
-    '/terms-and-conditions',
-    ...FLIGHT_ROUTE_SEO_PAGES.map((r) => `/flights/${r.slug}`),
-    ...VISA_ASSISTANCE_SEO_PAGES.map((v) => `/visa-assistance/${v.slug}`),
-    ...TREK_SEO_PAGES.map((t) => `/treks/${t.slug}`),
-    ...VACATION_SEO_PAGES.map((p) => `/vacations/${p.slug}`),
-    ...TRAVEL_GUIDES.map((g) => `/guides/${g.slug}`),
-    ...AIRLINE_CHECKIN_SEO_PAGES.filter(isIndexableCheckinAirline).map(
-      (a) => `/web-check-in/${a.slug}`,
-    ),
-  ];
+  return getAllPrerenderPaths();
 }
 
 export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
@@ -232,7 +212,7 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
 
   if (pathname === '/contact') {
     const title = `About & Contact Kushma Desk | ${BRAND.name}`;
-    const description = `Contact ${BRAND.name} (${BRAND.legalOperator}) in Kushma 05, Parbat, Nepal. 24/7 phone & WhatsApp ticketing (${BRAND.phoneDisplay}), Wise/remittance payment & visa desk.`;
+    const description = `Contact ${BRAND.name} (${BRAND.legalOperator}) in Kushma 05, Parbat for 24/7 flight ticketing, Wise/abroad payments & visa support.`;
     const canonical = `${SITE_URL}/contact`;
 
     return {
@@ -598,7 +578,7 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
   if (pathname === '/flights') {
     const title = 'Flight Routes Nepal — Domestic & Intl | Nepal Flight Hub';
     const description =
-      'Book live domestic Nepal flights (Buddha Air, Yeti, Shree, Tara) and international airfares worldwide with 40kg student baggage & 24/7 human ticketing (+977 9857619999).';
+      'Book domestic Nepal flights (Buddha, Yeti, Shree, Tara) and global airfares with 40kg student baggage and 24/7 human support (+977 9857619999).';
     const canonical = `${SITE_URL}/flights`;
 
     return {
@@ -704,7 +684,7 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
 
   if (pathname === '/web-check-in') {
     const title = `Airline Web Check-In (${AIRLINE_CHECKIN_SEO_PAGES.length} Carriers) | ${BRAND.name}`;
-    const description = `Official online web check-in links, baggage counter timing, and PNR help for ${AIRLINE_CHECKIN_SEO_PAGES.length} domestic Nepal & global airlines including Buddha Air, Yeti, Nepal Airlines, Qatar & Emirates.`;
+    const description = `Official online web check-in links, counter timings, and PNR help for ${AIRLINE_CHECKIN_SEO_PAGES.length} Nepal domestic & global airlines (+977 9857619999).`;
     const canonical = `${SITE_URL}/web-check-in`;
 
     return {
@@ -741,14 +721,14 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
     const airline = getAirlineCheckinBySlug(slug);
     if (airline) {
       const title = `${airline.name} (${airline.code}) Web Check-In | ${BRAND.name}`;
-      const description = `Official ${airline.name} (${airline.code}) web check-in link, opening windows, airport counter cutoff times, and 24/7 Nepal flight booking/PNR assistance (+977 9857619999).`;
+      const description = `Official ${airline.name} (${airline.code}) web check-in link, opening windows, counter cutoffs, and 24/7 Nepal PNR help (+977 9857619999).`;
       const canonical = `${SITE_URL}/web-check-in/${airline.slug}`;
 
       return {
         title,
         description,
         canonical,
-        robots: isIndexableCheckinAirline(airline) ? INDEX_ROBOTS : NOINDEX_ROBOTS,
+        robots: INDEX_ROBOTS,
         jsonLd: serializeJson({
           '@context': 'https://schema.org',
           '@graph': [
@@ -812,7 +792,7 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
   return {
     title: 'Nepal Flight Hub | Nepal Domestic & International Flights',
     description:
-      'Nepal 24/7 flight booking agency in Kushma, Parbat. Book Buddha, Yeti & Shree domestic flights, 40kg student international airfares, airline check-in & visas. +977 9857619999.',
+      '24/7 Nepal flight booking desk in Kushma, Parbat. Book Buddha, Yeti & Shree domestic flights, 40kg student airfares, airline check-in & visas.',
     canonical: `${SITE_URL}/`,
     robots: INDEX_ROBOTS,
     jsonLd: serializeJson(buildStructuredDataGraph()),

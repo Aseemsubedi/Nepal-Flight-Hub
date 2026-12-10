@@ -182,6 +182,53 @@ export function ContactPage({ onNavigate, onOpenInquiry }: ContactPageProps) {
             </ul>
           </div>
         </div>
+        <div className="seo-two-col">
+          <div className="seo-info-box">
+            <h2 className="seo-box-heading">Kushma 05, Parbat Location &amp; Services</h2>
+            <p style={{ margin: '0 0 10px', fontSize: '0.93rem', color: '#334155', lineHeight: 1.6 }}>
+              Located in <strong>Kushma 05, Parbat</strong> along the Pokhara–Baglung–Kaligandaki
+              corridor (~1.5–2 hours from Pokhara International Airport), our team serves walk-in
+              clients across Parbat, Baglung, Myagdi, and Pokhara alongside 24/7 WhatsApp &amp;
+              phone travelers worldwide.
+            </p>
+            <ul className="seo-list">
+              <li>
+                <strong>Domestic &amp; International Flights:</strong> Instant comparisons across all
+                18 Nepal domestic sectors and 40kg student airfares to Australia, Japan, UK, USA,
+                Canada &amp; Europe.
+              </li>
+              <li>
+                <strong>Visa File Review &amp; Appointments:</strong> Document checklists, flight
+                itineraries, and travel insurance for tourist, family, and student applicants.
+              </li>
+              <li>
+                <strong>Parbat Treks &amp; Airport Transfers:</strong> Local homestays, Kokhe Danda
+                &amp; Khopra Ridge treks, plus private Pokhara Airport–Kushma–Muktinath Scorpio
+                dispatch.
+              </li>
+            </ul>
+          </div>
+
+          <div className="seo-info-box is-tint">
+            <h2 className="seo-box-heading">Paying Safely from Nepal or Overseas</h2>
+            <p style={{ margin: '0 0 10px', fontSize: '0.93rem', color: '#334155', lineHeight: 1.6 }}>
+              Submitting an enquiry is always free. Before issuing any reservation, your assigned
+              human advisor explains fare rules, checked luggage limits, and payment recipient
+              details upfront — never blind checkout fees.
+            </p>
+            <ul className="seo-list">
+              <li>
+                <strong>Within Nepal:</strong> eSewa, Khalti, ConnectIPS, Nepali bank transfer,
+                debit/credit cards, or cash at our Kushma office.
+              </li>
+              <li>
+                <strong>From Abroad (NRNs &amp; Parents):</strong> NPR, USD, or AUD settlement via
+                Wise or international bank remittance — message {BRAND.phoneDisplay} on WhatsApp for
+                instructions.
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </main>
   );

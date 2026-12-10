@@ -216,7 +216,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
     slug: 'kathmandu-to-sydney',
     titleTag: 'Kathmandu to Sydney 40kg Student Flights | Nepal Flight Hub',
     metaDescription:
-      'Compare Kathmandu to Sydney (SYD) & Melbourne airfares with 40kg–46kg student extra baggage on Singapore Airlines, Malaysia Airlines, Qatar & Cathay. Call +977 9857619999.',
+      'Compare Kathmandu to Sydney (SYD) & Melbourne flights with 40kg–46kg student baggage on Singapore, Malaysia, Qatar & Cathay. +977 9857619999.',
     h1: 'Kathmandu to Sydney Flights (KTM → SYD) & Student Fares',
     fromCity: 'Kathmandu',
     fromCode: 'KTM',

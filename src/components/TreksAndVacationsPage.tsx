@@ -119,6 +119,37 @@ function TreksHubView({
             </article>
           ))}
         </div>
+
+        <div className="seo-two-col">
+          <div className="seo-info-box">
+            <h2 className="seo-box-heading">Trek Permits, Guides &amp; Trail Transfers</h2>
+            <ul className="seo-list">
+              <li>
+                <strong>Complete Permit Coordination:</strong> ACAP, TIMS, and local conservation
+                permits prepared beforehand so you hit the trail smoothly.
+              </li>
+              <li>
+                <strong>Local Kushma &amp; Pokhara Dispatch:</strong> Private 4WD jeeps from Pokhara
+                or Kushma to trailheads (Lespar, Nayapul, Kande, Beni) plus Kathmandu–Pokhara
+                flights bundled cleanly.
+              </li>
+            </ul>
+          </div>
+
+          <div className="seo-info-box is-tint">
+            <h2 className="seo-box-heading">Private &amp; Small-Group Departures</h2>
+            <ul className="seo-list">
+              <li>
+                <strong>Flexible Dates:</strong> Start any trek above on your preferred date for
+                solo travelers, families, or student groups.
+              </li>
+              <li>
+                <strong>Local Homestays &amp; Mountain Teahouses:</strong> Genuine hospitality in
+                Parbat Magar villages and established Annapurna lodges.
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </main>
   );
@@ -384,6 +415,44 @@ function VacationsHubView({
               </a>
             </article>
           ))}
+        </div>
+
+        <div className="seo-two-col">
+          <div className="seo-info-box">
+            <h2 className="seo-box-heading">How Tailor-Made Holidays Work</h2>
+            <ul className="seo-list">
+              <li>
+                <strong>Flexible Dates &amp; Flight Bundling:</strong> Every domestic or
+                international holiday above can be customized around your preferred departure city
+                (Kathmandu or Pokhara), hotel tier, and airline schedule.
+              </li>
+              <li>
+                <strong>15-Minute Detailed Itinerary:</strong> Tell our Kushma advisors your group
+                size and travel dates via phone or WhatsApp ({BRAND.phoneDisplay}) to receive an
+                itemized day-by-day plan with zero hidden add-ons.
+              </li>
+              <li>
+                <strong>Visa &amp; Travel Cover Included in One Desk:</strong> Need a UAE, Thailand,
+                or Schengen visa with your trip? We handle document checklists and insurance under
+                the same coordinator.
+              </li>
+            </ul>
+          </div>
+
+          <div className="seo-info-box is-tint">
+            <h2 className="seo-box-heading">Book from Nepal or Gift a Trip from Abroad</h2>
+            <ul className="seo-list">
+              <li>
+                <strong>Multi-Currency Invoices:</strong> Confirm package totals in{' '}
+                <strong>NPR, USD, or AUD</strong> with clear inclusions before making any payment.
+              </li>
+              <li>
+                <strong>Trusted Payment Methods:</strong> Pay inside Nepal via eSewa, Khalti,
+                ConnectIPS, bank transfer, or cards — or from Australia, Japan, UK, USA &amp; Europe
+                via Wise or bank remittance.
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </main>
