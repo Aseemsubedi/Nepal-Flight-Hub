@@ -32,6 +32,10 @@
   - Verify Ticket (PNR) & Safe Payment: https://nepalflighthub.com/guides/verify-pnr-and-safe-payment
   - Kushma, Parbat & Pokhara Travel Guide: https://nepalflighthub.com/guides/kushma-parbat-to-pokhara-mustang-travel-guide
   - Transit Visa Rules for Nepali Passports: https://nepalflighthub.com/guides/transit-visa-rules-for-nepali-passports
+  - Himalaya Airlines Kathmandu–Sharjah Direct Flights: https://nepalflighthub.com/guides/himalaya-airlines-kathmandu-sharjah-flights
+- Key Direct Route Pages:
+  - Kathmandu to Sharjah (KTM–SHJ) Flights: https://nepalflighthub.com/flights/kathmandu-to-sharjah
+  - Kathmandu to Dubai (KTM–DXB) Flights: https://nepalflighthub.com/flights/kathmandu-to-dubai
 - Airline Web Check-In Portal: https://nepalflighthub.com/web-check-in
 - About & Contact (Kushma, Parbat): https://nepalflighthub.com/contact
 - Terms & Legal Disclosure: https://nepalflighthub.com/terms-and-conditions

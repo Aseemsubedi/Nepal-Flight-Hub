@@ -334,7 +334,45 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
           'Yes, our desk arranges 30-day/60-day UAE visas, visa flight itineraries, hotel vouchers, and travel insurance together.',
       },
     ],
-    relatedSlugs: ['kathmandu-to-doha', 'kathmandu-to-london', 'kathmandu-to-delhi'],
+    relatedSlugs: ['kathmandu-to-sharjah', 'kathmandu-to-doha', 'kathmandu-to-london', 'kathmandu-to-delhi'],
+  },
+  {
+    slug: 'kathmandu-to-sharjah',
+    titleTag: 'Kathmandu to Sharjah Flights (KTM–SHJ) | Nepal Flight Hub',
+    metaDescription:
+      'Book direct Kathmandu to Sharjah flights on Himalaya Airlines (from Dec 23) and Air Arabia. Live fares, baggage rules & UAE visa help: +977 9857619999.',
+    h1: 'Kathmandu to Sharjah Flights (KTM → SHJ)',
+    fromCity: 'Kathmandu',
+    fromCode: 'KTM',
+    toCity: 'Sharjah / UAE',
+    toCode: 'SHJ',
+    category: 'International',
+    flightDuration: '~4h 40m – 4h 55m direct',
+    frequency: 'Direct flights (Himalaya Airlines from Dec 23 & daily Air Arabia)',
+    airlines: ['Himalaya Airlines (H9)', 'Air Arabia (G9)'],
+    baggageAllowance: '20–30 kg checked + 7 kg cabin (verify live H9 & G9 fare tier)',
+    highlights: [
+      'Direct KTM → SHJ option from December 23, 2026 with Himalaya Airlines (H9) plus established Air Arabia (G9) nonstop departures.',
+      'Sharjah Airport (SHJ) offers quick 25–40 minute road access to Dubai (Deira/Bur Dubai), Ajman, and Sharjah without DXB congestion.',
+      'Full UAE 30-day & 60-day tourist e-Visa, immigration-compliant return flight reservation, and hotel voucher bundled at our desk.',
+    ],
+    bookingTips: [
+      'Ask our desk to compare Air Arabia base vs checked-baggage bundles against Himalaya Airlines launch fares before paying.',
+      'Nepali tourist visa holders flying into SHJ still need a confirmed return ticket, valid hotel booking or sponsor details, and pre-approved UAE visa.',
+    ],
+    faqs: [
+      {
+        question: 'When does Himalaya Airlines start direct Kathmandu to Sharjah flights?',
+        answer:
+          'Himalaya Airlines (H9) launches direct Kathmandu (KTM) to Sharjah (SHJ) service from December 23, 2026. Call or WhatsApp +977 9857619999 for today’s live launch schedule, timings, and baggage tiers.',
+      },
+      {
+        question: 'Can I reach Dubai or Ajman easily from Sharjah International Airport (SHJ)?',
+        answer:
+          'Yes — Sharjah Airport sits roughly 25–40 minutes by taxi or bus from Ajman and northern Dubai (Deira, Al Nahda, Qusais), often making KTM–SHJ fares cheaper than flying directly into DXB.',
+      },
+    ],
+    relatedSlugs: ['kathmandu-to-dubai', 'kathmandu-to-doha', 'kathmandu-to-delhi'],
   },
   {
     slug: 'kathmandu-to-doha',

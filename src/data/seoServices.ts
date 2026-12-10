@@ -245,11 +245,11 @@ export const VISA_ASSISTANCE_SEO_PAGES: VisaAssistanceSeo[] = [
       'Confirmed return flight ticket and hotel booking or UAE relative Emirates ID / visa copy.',
     ],
     supportScope: [
-      'End-to-end UAE tourist e-Visa, airport transfer, hotel, and Flydubai/Emirates/Nepal Airlines bundling.',
+      'End-to-end UAE tourist e-Visa, airport transfer, hotel, and Flydubai / Emirates / Nepal Airlines / Himalaya Airlines (SHJ from Dec 23) bundling.',
       'Immigration-ready return ticket & hotel voucher compliance for smooth TIA Kathmandu departure.',
     ],
-    relatedFlightSlug: 'kathmandu-to-dubai',
-    relatedFlightLabel: 'Kathmandu to Dubai (DXB) Direct & Budget Flights',
+    relatedFlightSlug: 'kathmandu-to-sharjah',
+    relatedFlightLabel: 'Kathmandu to Sharjah (SHJ) & Dubai Direct Flights',
     faqs: [
       {
         question: 'How fast can I get a Dubai Tourist Visa with flights from Nepal?',

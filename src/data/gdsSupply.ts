@@ -427,6 +427,28 @@ export const GDS_ROUTE_INTEL: Record<string, GdsRouteIntel> = {
       },
     ],
   },
+  'kathmandu-to-sharjah': {
+    indicativeWindow: 'NPR 26,000 – 56,000* (One-way) · Check Live Launch Fares',
+    otaLoopholeTitle: 'Direct Himalaya Airlines (Dec 23) + Air Arabia Bag-Included Quotes',
+    otaLoopholeCopy:
+      'Low-cost flight apps frequently display bare Sharjah fares without checked luggage or return-ticket verification. Our desk quotes total checked-bag fares side by side across Himalaya Airlines (H9) and Air Arabia (G9), plus UAE visas.',
+    carriers: [
+      {
+        carrier: 'Himalaya Airlines (H9)',
+        routing: 'KTM → SHJ · Nonstop (From Dec 23, 2026)',
+        baggage: 'Checked + 7 kg cabin (confirm live tier)',
+        indicativeRange: 'NPR 28,000 – 56,000*',
+        gdsPerk: 'New direct Nepal carrier option to Sharjah · Desk verifies live schedule',
+      },
+      {
+        carrier: 'Air Arabia (G9)',
+        routing: 'KTM → SHJ · ~4h 45m Nonstop',
+        baggage: '20–30 kg (Included by Desk) + 7 kg',
+        indicativeRange: 'NPR 26,000 – 54,000*',
+        gdsPerk: 'Frequent nonstop departures · Baggage & UAE return itinerary bundled',
+      },
+    ],
+  },
   'kathmandu-to-doha': {
     indicativeWindow: 'NPR 34,000 – 76,000* (One-way)',
     otaLoopholeTitle: '24/7 Urgent Rebooking & Qatar Student Club Extra Baggage',

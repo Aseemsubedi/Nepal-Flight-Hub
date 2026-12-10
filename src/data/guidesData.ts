@@ -282,6 +282,65 @@ export const TRAVEL_GUIDES: TravelGuide[] = [
       },
     ],
   },
+  {
+    slug: 'himalaya-airlines-kathmandu-sharjah-flights',
+    category: 'Route News & UAE Travel',
+    readTime: '4 min read',
+    publishedDate: '2026-12-10',
+    titleTag: 'Himalaya Airlines Kathmandu–Sharjah Flights | Nepal Flight Hub',
+    metaDescription:
+      'Himalaya Airlines launches direct Kathmandu–Sharjah (KTM–SHJ) flights from Dec 23, 2026. Check live schedule, baggage rules & UAE visa desk: +977 9857619999.',
+    h1: 'Himalaya Airlines Direct Kathmandu–Sharjah (KTM–SHJ) Flights from December 23',
+    excerpt:
+      'What Nepali tourists, residents, and UAE workers should know about Himalaya Airlines launching direct Kathmandu (KTM) to Sharjah (SHJ) service from December 23, 2026 — including baggage checks, Dubai transfer access, and UAE visa rules.',
+    sections: [
+      {
+        heading: 'Direct KTM to SHJ Service Starting December 23, 2026',
+        paragraphs: [
+          'Himalaya Airlines (H9) is introducing direct nonstop flights connecting Kathmandu Tribhuvan International Airport (KTM) and Sharjah International Airport (SHJ) from December 23, 2026. For passengers flying to the UAE, Sharjah gives an additional direct option alongside Dubai (DXB) and existing Sharjah carrier Air Arabia (G9).',
+          'Because launch frequencies, departure timings, and introductory fare buckets update directly in airline reservation systems, Nepal Flight Hub checks live seat availability, total price including checked bags, and date-change rules before you pay.',
+        ],
+      },
+      {
+        heading: 'Why Flying Into Sharjah (SHJ) Works for Dubai, Ajman & Northern Emirates',
+        paragraphs: [
+          'Sharjah International Airport sits roughly 25 to 40 minutes by road from Deira, Al Nahda, and Ajman, making KTM → SHJ a practical alternative when peak-season Kathmandu to Dubai (DXB) fares spike.',
+          'Before locking a ticket, compare the full landed cost: Sharjah taxi transfer versus Dubai airport arrival, plus included checked baggage weight across Himalaya Airlines and Air Arabia.',
+        ],
+      },
+      {
+        heading: 'UAE Visa, Return Ticket & Immigration Checklist from Nepal',
+        paragraphs: [
+          'Whether you depart on a visit visa or employment visa, airline check-in counters at TIA Kathmandu strictly verify UAE entry documents, confirmed return tickets for tourists, hotel or host accommodation details, and valid passport expiry (minimum 6 months).',
+          'Need both your Kathmandu–Sharjah ticket and a 30-day or 60-day UAE tourist e-Visa arranged under one desk? Call or WhatsApp +977 9857619999 for a 15-minute live quote and document review.',
+        ],
+      },
+    ],
+    keyTakeaways: [
+      'Himalaya Airlines (H9) starts direct Kathmandu (KTM) to Sharjah (SHJ) flights from December 23, 2026.',
+      'Compare total ticket pricing with checked luggage upfront across Himalaya Airlines (H9) and Air Arabia (G9).',
+      'Sharjah Airport (SHJ) sits 25–40 minutes from Ajman and northern Dubai (Deira/Al Nahda).',
+      'UAE tourist arrivals require a pre-approved UAE visa, valid hotel/sponsor details, and a confirmed return ticket.',
+    ],
+    relatedLinks: [
+      { label: 'Kathmandu to Sharjah Flights (KTM → SHJ)', path: '/flights/kathmandu-to-sharjah' },
+      { label: 'Kathmandu to Dubai Flights (KTM → DXB)', path: '/flights/kathmandu-to-dubai' },
+      { label: 'UAE Tourist Visa Assistance', path: '/visa-assistance/uae' },
+      { label: 'Himalaya Airlines Web Check-In', path: '/web-check-in/himalaya-airlines' },
+    ],
+    faqs: [
+      {
+        question: 'When does Himalaya Airlines start flying directly from Kathmandu to Sharjah?',
+        answer:
+          'Himalaya Airlines is scheduled to launch direct Kathmandu (KTM) to Sharjah (SHJ) flights starting December 23, 2026. Contact +977 9857619999 for today’s confirmed departure schedule and fare lock.',
+      },
+      {
+        question: 'How do I compare Himalaya Airlines vs Air Arabia on Kathmandu–Sharjah?',
+        answer:
+          'Our travel desk compares total ticket price with checked baggage, cabin bag rules, and date-change flexibility side by side across both Himalaya Airlines (H9) and Air Arabia (G9) before issuing.',
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): TravelGuide | undefined {
