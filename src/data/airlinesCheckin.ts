@@ -28,9 +28,9 @@ export const CHECKIN_REGIONS: CheckInRegion[] = [
 
 export const CHECKIN_AIRLINES: CheckInAirline[] = [
   // Nepal Domestic & Flag Carriers
-  { code: 'U4', name: 'Buddha Air', domain: 'buddhaair.com', url: 'https://www.buddhaair.com/', region: 'Nepal Domestic', featured: true },
-  { code: 'YT', name: 'Yeti Airlines', domain: 'yetiairlines.com', url: 'https://www.yetiairlines.com/', region: 'Nepal Domestic', featured: true },
-  { code: 'N9', name: 'Shree Airlines', domain: 'shreeairlines.com', url: 'https://www.shreeairlines.com/', region: 'Nepal Domestic' },
+  { code: 'U4', name: 'Buddha Air', domain: 'buddhaair.com', url: 'https://www.buddhaair.com/ticket-status', region: 'Nepal Domestic', featured: true },
+  { code: 'YT', name: 'Yeti Airlines', domain: 'yetiairlines.com', url: 'https://yetiairlines.com/flight-status', region: 'Nepal Domestic', featured: true },
+  { code: 'N9', name: 'Shree Airlines', domain: 'shreeairlines.com', url: 'https://www.shreeairlines.com/ticketstatus', region: 'Nepal Domestic' },
   { code: 'S1', name: 'Saurya Airlines', domain: 'sauryaairlines.com', url: 'https://www.sauryaairlines.com/', region: 'Nepal Domestic' },
   { code: 'TB', name: 'Tara Air', domain: 'taraair.com', url: 'https://www.taraair.com/', region: 'Nepal Domestic' },
   { code: 'RA', name: 'Nepal Airlines', domain: 'nepalairlines.com.np', url: 'https://www.nepalairlines.com.np/', region: 'Nepal Domestic', featured: true },
