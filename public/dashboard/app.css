@@ -78,4 +78,9 @@ tfoot td{font-weight:650;background:#fafbfc}
 .pill.refund{background:#fbe6e4;color:#b3261e}
 .pill.refunded{background:#efe7fb;color:#5b3a99}
 #sync{font-size:12px;opacity:.9}
+.grid{margin:12px 0}
+.mt10{margin-top:10px}.mb10{margin-bottom:10px}.my10{margin:10px 0}.grow-sm{flex:1;max-width:260px}
+.extra-box{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fafbfc}
+.extra-box summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--brand)}
+.sep{border:0;border-top:1px solid var(--line);margin:14px 0}
 @media (max-width:720px){table.cards td:empty{display:none}}
