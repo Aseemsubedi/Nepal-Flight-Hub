@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { retryQueuedLeads } from './services/leadSheet';
 import { Header } from './components/Header';
 import { HeroWidget, type SearchQuotePayload, type WidgetTab } from './components/HeroWidget';
 import { TrustStrip } from './components/TrustStrip';
@@ -19,7 +20,11 @@ import { TreksAndVacationsPage } from './components/TreksAndVacationsPage';
 import { GuidesPage } from './components/GuidesPage';
 import { ContactPage } from './components/ContactPage';
 import { TermsPage } from './components/TermsPage';
-import { getPageMetaAndSchema, normalizePathname } from './seo/pageMeta';
+import { getPageMetaAndSchema, isKnownPath, normalizePathname } from './seo/pageMeta';
+import { LandingPage, NotFoundPage } from './components/LandingPages';
+import { NepaliRoutePage } from './components/NepaliRoutePage';
+import { PopularRoutesFromNepal } from './components/PopularRoutesFromNepal';
+import { getLandingPage } from './data/landingPages';
 import {
   BRAND,
   CUSTOMER_REVIEWS,
@@ -39,6 +44,10 @@ export function App({ initialPath = '/' }: AppProps) {
   const [reviews, setReviews] = useState<ReviewItem[]>(CUSTOMER_REVIEWS);
   const [reviewModalOpen, setReviewModalOpen] = useState(false);
   const [roadBlockerOpen, setRoadBlockerOpen] = useState(false);
+
+  useEffect(() => {
+    retryQueuedLeads();
+  }, []);
 
   useEffect(() => {
     const onPopState = () => {
@@ -178,11 +187,19 @@ export function App({ initialPath = '/' }: AppProps) {
   const isCheckinHub = currentPath === '/web-check-in';
   const isCheckinAirline = currentPath.startsWith('/web-check-in/');
   const isTermsPage = currentPath === '/terms-and-conditions';
+  const isLandingPage = Boolean(getLandingPage(currentPath));
+  const isUnknownPage = !isKnownPath(currentPath);
 
   return (
     <div id="top">
       <Header onOpenQuickInquiry={handleOpenTopic} onNavAction={handleNavClick} />
-      {isTermsPage ? (
+      {isUnknownPage ? (
+        <NotFoundPage onNavigate={navigate} />
+      ) : currentPath.startsWith('/ne/flights/') ? (
+        <NepaliRoutePage slug={currentPath.replace('/ne/flights/', '')} onNavigate={navigate} />
+      ) : isLandingPage ? (
+        <LandingPage path={currentPath} onNavigate={navigate} />
+      ) : isTermsPage ? (
         <TermsPage onNavigate={navigate} />
       ) : isContactPage ? (
         <ContactPage onNavigate={navigate} onOpenInquiry={handleOpenTopic} />
@@ -249,6 +266,7 @@ export function App({ initialPath = '/' }: AppProps) {
             onNavigate={navigate}
           />
           <TrustStrip />
+          <PopularRoutesFromNepal onNavigate={navigate} />
           <VacationsAndTreks
             onSelectPackage={handleSelectPackage}
             onInquireTrek={handleInquireTrek}

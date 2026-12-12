@@ -19,11 +19,12 @@ export interface NavLinkItem {
 }
 
 export const NAV_LINKS: NavLinkItem[] = [
-  { label: 'Flights', href: '#hero-booking' },
+  { label: 'Flights', href: '/flights' },
+  { label: 'Student Fares', href: '/student-flights-nepal-to-australia' },
+  { label: 'Get a Fare', href: '/fare-request' },
   { label: 'Vacations', href: '#vacations' },
   { label: 'Visa Assistance', href: '#visa-assistance' },
   { label: 'Self Check-In', href: '#self-checkin' },
-  { label: 'FAQ', href: '#faq' },
 ];
 
 export const PASSPORT_COUNTRIES: string[] = [
@@ -84,7 +85,7 @@ export const FEATURED_TREKS: FeaturedTrek[] = [
     subtitle: 'Magar village homestays and Himalayan views',
     price: 'From $350',
     elevation: 'Max 3,309 m',
-    image: '/images/trek-kokhe-danda.jpg',
+    image: '/images/trek-kokhe-danda.webp',
     alt: 'Traditional stone Magar village homestay overlooking Himalayan peaks on Kokhe Danda Trek',
     highlights: [
       'Authentic Magar village homestays in Parbat with sweeping Dhaulagiri & Annapurna views.',
@@ -100,7 +101,7 @@ export const FEATURED_TREKS: FeaturedTrek[] = [
     subtitle: 'Beautiful offbeat ridge trek',
     price: 'From $590',
     elevation: 'Max 3,667 m',
-    image: '/images/trek-khopra-ridge.jpg',
+    image: '/images/trek-khopra-ridge.webp',
     alt: 'Khopra Ridge high alpine trail above morning clouds facing Dhaulagiri and Nilgiri peaks',
     highlights: [
       'Quiet high-ridge trail overlooking Dhaulagiri I, Nilgiri, and Annapurna South.',
@@ -116,7 +117,7 @@ export const FEATURED_TREKS: FeaturedTrek[] = [
     subtitle: 'Remote wilderness trek in Far-West Nepal',
     price: 'From $1,200',
     elevation: 'Max 4,160 m',
-    image: '/images/trek-api-himal.jpg',
+    image: '/images/trek-api-himal.webp',
     alt: 'Remote alpine valley with glacial river leading toward snow-capped Api Himal peak',
     highlights: [
       'Expedition-style wilderness route to the base of Mt. Api (7,132 m) in Darchula.',
@@ -132,7 +133,7 @@ export const FEATURED_TREKS: FeaturedTrek[] = [
     subtitle: 'Ridge trek towards Fishtail',
     price: 'From $360',
     elevation: 'Max 4,000 m',
-    image: '/images/trek-mardi-himal.jpg',
+    image: '/images/trek-mardi-himal.webp',
     alt: 'Narrow Mardi Himal ridge trail leading toward sunrise on Mount Machhapuchhre Fishtail',
     highlights: [
       'Dramatic narrow ridge hike up close to Machhapuchhre (Fishtail) & Mardi Base Camp.',
@@ -148,7 +149,7 @@ export const FEATURED_TREKS: FeaturedTrek[] = [
     subtitle: 'Poon Hill without the crowds, plus a Lespar homestay',
     price: 'From $280',
     elevation: 'Max 3,309 m',
-    image: '/images/trek-poon-hill.jpg',
+    image: '/images/trek-poon-hill.webp',
     alt: 'Blooming red rhododendron trees framing golden sunrise views on Poon Hill Trek',
     highlights: [
       'Scenic alternative trail featuring a traditional Lespar community homestay in Parbat.',
@@ -164,7 +165,7 @@ export const FEATURED_TREKS: FeaturedTrek[] = [
     subtitle: 'Muldai, Poon Hill & Kokhe Danda',
     price: 'From $420',
     elevation: 'Max 3,637 m',
-    image: '/images/pkg-everest.jpg',
+    image: '/images/pkg-everest.webp',
     alt: 'Prayer flags and panoramic golden morning Himalayan ridge views on Muldai Viewpoint Trek',
     highlights: [
       'Combines three panoramic viewpoints — Muldai Peak, Poon Hill & Kokhe Danda — in 6 days.',
@@ -180,7 +181,7 @@ export const FEATURED_TREKS: FeaturedTrek[] = [
     subtitle: 'Short and scenic trek',
     price: 'From $240',
     elevation: 'Max 3,309 m',
-    image: '/images/pkg-pokhara-mustang.jpg',
+    image: '/images/pkg-pokhara-mustang.webp',
     alt: 'Morning Himalayan peaks and foothills view along the 3-Day Kokhe Danda Hike',
     highlights: [
       'Weekend-friendly 3-day Himalayan ridge hike starting near Kushma, Parbat.',
@@ -196,7 +197,7 @@ export const FEATURED_TREKS: FeaturedTrek[] = [
     subtitle: 'Best viewpoints in one trek',
     price: 'From $999',
     elevation: 'Max 4,600 m',
-    image: '/images/trek-multiple-viewpoints.jpg',
+    image: '/images/trek-multiple-viewpoints.webp',
     alt: 'High-altitude Himalayan viewpoints and snow walls along the Multiple Viewpoints Trek',
     highlights: [
       'Comprehensive 14-day circuit linking the region’s top Himalayan ridge viewpoints.',
@@ -212,7 +213,7 @@ export const FEATURED_TREKS: FeaturedTrek[] = [
     subtitle: 'Classic Himalayan journey',
     price: 'From $700',
     elevation: 'Max 4,130 m',
-    image: '/images/trek-annapurna-abc.jpg',
+    image: '/images/trek-annapurna-abc.webp',
     alt: 'Stone trekking teahouses and vertical snow peaks at Annapurna Base Camp Sanctuary',
     highlights: [
       'Walk into the glacial amphitheater of Annapurna Sanctuary surrounded by 7,000m+ peaks.',
@@ -228,7 +229,7 @@ export const FEATURED_TREKS: FeaturedTrek[] = [
     subtitle: 'Classic Himalayan circuit over Thorong La',
     price: 'From $799',
     elevation: 'Max 5,416 m',
-    image: '/images/trek-thorong-la.jpg',
+    image: '/images/trek-thorong-la.webp',
     alt: 'Prayer flags across Thorong La Pass on the Annapurna Circuit Trek in Nepal',
     highlights: [
       'Cross iconic Thorong La Pass (5,416 m) descending through Muktinath, Jomsom & Kaligandaki.',
@@ -261,7 +262,7 @@ export const VACATION_PACKAGES: VacationPackage[] = [
     stars: 4,
     priceNpr: 'NPR 24,500',
     priceUsd: 'USD 185',
-    image: '/images/pkg-pokhara-mustang.jpg',
+    image: '/images/pkg-pokhara-mustang.webp',
     alt: 'Phewa Lake and snow-capped Annapurna peaks in Pokhara, Nepal',
     highlights: [
       'Private Scorpio / Hiace transfer via Kushma & Kaligandaki Corridor',
@@ -279,7 +280,7 @@ export const VACATION_PACKAGES: VacationPackage[] = [
     stars: 3,
     priceNpr: 'NPR 64,900',
     priceUsd: 'USD 489',
-    image: '/images/pkg-thailand.jpg',
+    image: '/images/pkg-thailand.webp',
     alt: 'Turquoise Andaman sea bay and longtail boat in Thailand',
     highlights: [
       'Roundtrip Kathmandu–Bangkok flights + Thailand visa assistance',
@@ -297,7 +298,7 @@ export const VACATION_PACKAGES: VacationPackage[] = [
     stars: 4,
     priceNpr: 'NPR 109,000',
     priceUsd: 'USD 825',
-    image: '/images/pkg-dubai.jpg',
+    image: '/images/pkg-dubai.webp',
     alt: 'Golden hour skyline of Dubai Marina and waterfront promenade',
     highlights: [
       'UAE tourist visa processing + Kathmandu–Dubai airfare options',
@@ -315,7 +316,7 @@ export const VACATION_PACKAGES: VacationPackage[] = [
     stars: 4,
     priceNpr: 'NPR 89,500',
     priceUsd: 'USD 675',
-    image: '/images/pkg-bali.jpg',
+    image: '/images/pkg-bali.webp',
     alt: 'Dramatic turquoise coastline and cliffs of Bali, Indonesia',
     highlights: [
       'Nusa Penida West Island day trip & Uluwatu sunset Kecak show',
@@ -333,7 +334,7 @@ export const VACATION_PACKAGES: VacationPackage[] = [
     stars: 4,
     priceNpr: 'NPR 32,000',
     priceUsd: 'USD 240',
-    image: '/images/pkg-everest.jpg',
+    image: '/images/pkg-everest.webp',
     alt: 'Snow-capped Mount Everest and prayer flags at sunrise in Nepal',
     highlights: [
       'Guaranteed window-seat Everest Scenic Mountain Flight from TIA',
@@ -632,7 +633,7 @@ export const DIRECTORY_GROUPS = [
 export const WHAT_WE_BOOK = [
   {
     lead: 'Domestic Nepal Flights:',
-    desc: 'Instant ticketing on Buddha Air, Shree Airlines, Yeti Airlines, Saurya Airlines & Tara Air across 18 Nepal & regional sectors.',
+    desc: 'Fast booking on Buddha Air, Shree Airlines, Yeti Airlines, Saurya Airlines & Tara Air across 18 Nepal & regional sectors.',
   },
   {
     lead: 'International Air Ticketing:',
@@ -715,7 +716,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'How does payment work?',
     answer:
-      'Once you approve your itinerary and locked fare over the phone or WhatsApp, we issue a clear fare breakdown in NPR, USD, or AUD with zero hidden fees. Within Nepal you can pay via bank transfer, ConnectIPS, eSewa, Khalti, cash at our Kushma office, or cards; if booking from abroad, you can pay via Wise or bank remittance — just message +977 9857619999 on WhatsApp for payment instructions.',
+      'Once you approve your itinerary and locked fare over the phone or WhatsApp, we send a clear breakdown of the airfare, any service fee and third-party charges in NPR, USD or AUD, and tell you who receives each payment. Within Nepal you can pay via bank transfer, ConnectIPS, eSewa, Khalti, cash at our Kushma office, or cards; if booking from abroad, you can pay via Wise or bank remittance — just message +977 9857619999 on WhatsApp for payment instructions.',
   },
   {
     question: 'Can Nepal Flight Hub help with ticket changes or cancellations?',
@@ -813,6 +814,13 @@ export const FOOTER_TABS = [
     label: 'Popular Deals',
     links: [
       'Student Flight Deals',
+      'Request a Fare',
+      'Domestic Flights for Tourists',
+      'Trekking Flights (USD)',
+      'Nepal Flights for Indians',
+      'Personal Travel Agent (VIP & Business)',
+      'Australia to Nepal Flights',
+      'Pay from Australia',
       'Australia & Japan Fares',
       'Europe & UK Flight Deals',
       'Dubai & Doha Airfares',
@@ -827,11 +835,14 @@ export const FOOTER_TABS = [
     label: 'Flights to Destination',
     links: [
       'Kathmandu to Sydney',
-      'Kathmandu to Tokyo',
-      'Kathmandu to London',
+      'Kathmandu to Melbourne',
       'Kathmandu to Dubai',
       'Kathmandu to Doha',
       'Kathmandu to Kuala Lumpur',
+      'Kathmandu to Riyadh',
+      'Kathmandu to Seoul',
+      'Kathmandu to Tokyo',
+      'Kathmandu to London',
       'Kathmandu to New Delhi',
       'Kathmandu to Pokhara',
       'Pokhara to Jomsom',

@@ -1,10 +1,28 @@
+import { COMPANY } from '../config/siteConfig';
 import { useState, type FormEvent } from 'react';
 import { ChevronRight, Globe, Mail, MapPin, Phone } from 'lucide-react';
 import { BRAND, FOOTER_TABS } from '../data/travelData';
 import { ROUTE_LABEL_TO_PATH } from '../data/seoRoutes';
 import { submitLeadNotification } from '../services/leadDelivery';
+import { saveLeadToSheet } from '../services/leadSheet';
 import { PaymentAndTrustLogos } from './BrandBadges';
 import './Footer.css';
+
+/** Pages that already get Search Console impressions: linked from every page, with natural anchors. */
+const POPULAR_FOOTER_LINKS: [string, string][] = [
+  ['/flights/kathmandu-to-pokhara', 'Kathmandu to Pokhara flight'],
+  ['/flights/pokhara-to-kathmandu', 'Pokhara to Kathmandu flight'],
+  ['/flights/kathmandu-to-bharatpur', 'Kathmandu to Chitwan flight'],
+  ['/flights/kathmandu-to-bhairahawa', 'Bhairahawa (Lumbini) flight price'],
+  ['/flights/kathmandu-to-dhangadhi', 'Kathmandu to Dhangadhi flight'],
+  ['/flights/kathmandu-to-biratnagar', 'Biratnagar flight ticket'],
+  ['/flights/kathmandu-to-dubai', 'Kathmandu to Dubai ticket price'],
+  ['/flights/kathmandu-to-sydney', 'Nepal to Sydney air ticket'],
+  ['/flights/everest-mountain-flight', 'Everest mountain flight'],
+  ['/web-check-in/qatar-airways', 'Qatar Airways check-in'],
+  ['/web-check-in/buddha-air', 'Buddha Air check-in'],
+  ['/web-check-in/shree-airlines', 'Shree Airlines check-in'],
+];
 
 interface FooterProps {
   onOpenInquiry: (topic: string) => void;
@@ -23,6 +41,7 @@ export function Footer({ onOpenInquiry, onNavigate }: FooterProps) {
       form.reportValidity();
       return;
     }
+    saveLeadToSheet({ source: 'Newsletter signup', email: newsletterEmail });
     submitLeadNotification({
       category: 'Newsletter Signup',
       subject: 'Exclusive Flight Deals Subscription',
@@ -35,7 +54,7 @@ export function Footer({ onOpenInquiry, onNavigate }: FooterProps) {
 
   return (
     <footer className="site-footer">
-      <h2 className="visually-hidden">Nepal Flight Hub Contact, Deals &amp; Navigation Links</h2>
+      <p className="visually-hidden">Nepal Flight Hub contact, deals and navigation links</p>
       <div className="footer-upper on-dark">
         <div className="container footer-upper-grid">
           <div className="footer-tab-col" role="tablist" aria-label="Footer link categories">
@@ -148,6 +167,25 @@ export function Footer({ onOpenInquiry, onNavigate }: FooterProps) {
         </div>
       </div>
 
+      <nav className="footer-popular on-dark" aria-label="Most searched flights">
+        <div className="container">
+          <span className="footer-popular-label">Most searched:</span>
+          {POPULAR_FOOTER_LINKS.map(([path, label]) => (
+            <a
+              key={path}
+              href={path}
+              onClick={(e) => {
+                if (!onNavigate) return;
+                e.preventDefault();
+                onNavigate(path);
+              }}
+            >
+              {label}
+            </a>
+          ))}
+        </div>
+      </nav>
+
       <div className="footer-lower">
         <div className="container">
           <div className="footer-legal-copy">
@@ -161,8 +199,8 @@ export function Footer({ onOpenInquiry, onNavigate }: FooterProps) {
               <li>Discounts and negotiated group fares apply on bookings confirmed with our desk.</li>
               <li>Airline fares and seat inventory may change anytime until ticket issuance.</li>
               <li>
-                Zero hidden charges — all taxes and airline baggage rules are explained upfront
-                before payment.
+                No hidden charges: the airfare, taxes, any service fee and baggage rules are shown
+                on your quote before payment.
               </li>
               <li>
                 <strong>Paying from Nepal or abroad?</strong> Pay in{' '}
@@ -186,7 +224,7 @@ export function Footer({ onOpenInquiry, onNavigate }: FooterProps) {
               <strong>Disclaimer:</strong> Prices, itineraries, and promotions displayed on{' '}
               {BRAND.domain} are indicative and subject to availability and confirmation by
               authorised ticketing partners. {BRAND.name} ({BRAND.tagline}) is operated by{' '}
-              <strong>{BRAND.legalOperator}</strong> (Registered in Nepal) and is not a separate
+              <strong>{BRAND.legalOperator}</strong> (Registered in Nepal, Reg. No. {COMPANY.registrationNo}, PAN {COMPANY.panVat}) and is not a separate
               legal entity. Read our full{' '}
               <a
                 href="/terms-and-conditions"

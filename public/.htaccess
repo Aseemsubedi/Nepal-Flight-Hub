@@ -2,6 +2,9 @@ DirectorySlash Off
 DirectoryIndex index.html
 RewriteEngine On
 
+# Real 404 status for unknown URLs (fixes soft 404s). 404.html is prerendered with noindex.
+ErrorDocument 404 /404.html
+
 # Force HTTPS and canonical non-www domain (https://nepalflighthub.com)
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\.nepalflighthub\.com$ [NC]
@@ -16,7 +19,39 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+?)/?$ /$1.html [L]
 
-# Fallback unknown paths to SPA index.html
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^ /index.html [L]
+# NOTE: the old "fallback every unknown path to index.html" rule was removed on purpose.
+# Every real page is prerendered, so anything else is a genuine 404.
+
+<IfModule mod_headers.c>
+  # Hashed JS/CSS bundles never change: cache for a year
+  <FilesMatch "\.(js|css|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Images: cache for 30 days
+  <FilesMatch "\.(webp|jpg|jpeg|png|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  # HTML: let the CDN cache for 10 minutes so fare updates show quickly
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, s-maxage=600, must-revalidate"
+  </FilesMatch>
+  # Private desk page (/dashboard): never indexed or cached, locked down.
+  # Kept after the .html rule so its no-store wins.
+  <Files "dashboard.html">
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+    Header set Cache-Control "no-store, max-age=0"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+  </Files>
+
+  # airports.json is large and rarely changes
+  <FilesMatch "airports\.json$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+# Compress text files (ignored if the server already compresses)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/xml application/xml text/plain
+</IfModule>

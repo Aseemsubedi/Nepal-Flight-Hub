@@ -1,4 +1,12 @@
+import { DELHI_EXTRAS } from './delhiExtras';
 import { CHECKIN_AIRLINES, type CheckInAirline } from './airlinesCheckin';
+import {
+  AU_OUTBOUND_UPGRADES,
+  EXISTING_DOMESTIC_NEPALI,
+  EXPANSION_ROUTE_PAGES,
+} from './routeExpansion';
+import { FARES_CHECKED_ON, farePriceLine, getRouteFare } from './routeFares';
+import { domesticSections } from './domesticCompare';
 
 export interface FlightRouteSeo {
   slug: string;
@@ -18,9 +26,22 @@ export interface FlightRouteSeo {
   bookingTips: string[];
   faqs: { question: string; answer: string }[];
   relatedSlugs: string[];
+  /** Optional route-specific sections (tables, facts) shown after the fare table. */
+  extraSections?: {
+    heading: string;
+    paragraphs?: string[];
+    table?: { head: string[]; rows: string[][] };
+    bullets?: string[];
+    note?: string;
+  }[];
+  /** Optional short Nepali-language section (domestic routes). */
+  nepali?: {
+    heading: string;
+    faqs: { question: string; answer: string }[];
+  };
 }
 
-export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
+const BASE_ROUTE_PAGES: FlightRouteSeo[] = [
   {
     slug: 'kathmandu-to-pokhara',
     titleTag: 'Kathmandu to Pokhara Flights (KTM–PKR) | Nepal Flight Hub',
@@ -43,8 +64,8 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
     ],
     bookingTips: [
       'Call +977 9857619999 to compare Nepali/Indian citizen fares vs foreign-national tourist class fares upfront.',
-      'Morning flights (06:30–10:30 AM) have the highest on-time reliability during monsoon and winter fog seasons.',
-      'Pay instantly via eSewa, Khalti, ConnectIPS, or bank transfer with e-ticket issued in minutes.',
+      'In the monsoon, early flights usually beat the afternoon cloud; in winter fog (late December to January), late-morning and midday flights are delayed less often.',
+      'Pay via eSewa, Khalti, ConnectIPS or bank transfer; the e-ticket is usually issued within minutes through our authorised ticketing partner.',
     ],
     faqs: [
       {
@@ -195,9 +216,9 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
     airlines: ['Buddha Air (U4)', 'Yeti Airlines (YT)', 'Shree Airlines (N9)'],
     baggageAllowance: 'Handbag / camera bag only',
     highlights: [
-      '100% guaranteed window seat viewing Langtang, Shishapangma, Gauri Shanker, Cho Oyu, Lhotse & Mt. Everest (8,848.86 m).',
+      'A window seat for every passenger, viewing Langtang, Shishapangma, Gauri Shanker, Cho Oyu, Lhotse & Mt. Everest (8,848.86 m).',
       'Flight certificate signed by the captain included after landing at Kathmandu.',
-      'Full weather-cancellation protection: free date transfer or full airfare refund if clouds block visibility.',
+      'If the airline cancels for weather: move to another morning or take a refund under the airline’s rules.',
     ],
     bookingTips: [
       'Bring a valid passport or Nepali Citizenship / ID card to Tribhuvan Domestic Terminal by 05:30 AM.',
@@ -472,7 +493,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
     slug: 'kathmandu-to-delhi',
     titleTag: 'Kathmandu to New Delhi Flights (KTM–DEL) | Nepal Flight Hub',
     metaDescription:
-      'Book direct Kathmandu to New Delhi (DEL) flights on Air India, IndiGo & Nepal Airlines. Lowest same-day & round-trip fares for medical, business & transit travel.',
+      'Book direct Kathmandu to New Delhi (DEL) flights on Air India, IndiGo & Nepal Airlines. Fares for medical, business, study and onward travel from Delhi.',
     h1: 'Kathmandu to New Delhi Flights (KTM → DEL)',
     fromCity: 'Kathmandu',
     fromCode: 'KTM',
@@ -484,21 +505,42 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
     airlines: ['Nepal Airlines (RA)', 'Air India (AI)', 'IndiGo (6E)', 'SpiceJet (SG)'],
     baggageAllowance: '15–30 kg checked + 7 kg hand carry (carrier dependent)',
     highlights: [
-      'Fastest regional connection for medical visits, education, family travel, and Delhi IGI T3 international onward flights.',
-      'Valid Nepali passport or original Nepali Citizenship ID card accepted for direct Nepal–India air travel.',
-      'Immediate PNR ticketing and date-change help 24/7 via +977 9857619999.',
+      'Nonstop in about 1 hour 40 minutes on Nepal Airlines, Air India and IndiGo, several times a day: the quickest trip for hospital visits, study, business and family.',
+      'Nepali and Indian citizens need no visa for each other’s country: Nepalis fly with a passport or original citizenship certificate, Indians with a passport or Election Commission voter ID.',
+      'Delhi Terminal 3 connects to Europe, North America and the Gulf: we can put the onward flight on the same ticket so your bags go through.',
+      'Your ticket is usually issued within minutes of payment through our IATA-accredited ticketing partners; help with date changes at any hour.',
     ],
     bookingTips: [
-      'Always carry your original valid Passport or original Nepali Citizenship Certificate (photocopies are not accepted at airport immigration).',
+      'Carry the original ID: photocopies are not accepted at airport immigration. Indian nationals: Aadhaar is not accepted as a travel document for Nepal; use a passport or voter ID.',
+      'Low fares on IndiGo may include only 15 kg checked; Nepal Airlines and Air India usually include more. We tell you the allowance before you pay.',
+      'Connecting to another flight in Delhi on a separate ticket? Allow at least 4 to 5 hours, because you collect bags and check in again.',
+      'Other foreign passports need a valid Indian visa or e-Visa to enter India.',
     ],
     faqs: [
       {
-        question: 'Can Nepali citizens fly Kathmandu to Delhi with a Citizenship card?',
+        question: 'Can Nepali citizens fly Kathmandu to Delhi with a citizenship certificate?',
         answer:
-          'Yes, adult Nepali citizens can travel directly between Nepal and India by air with either a valid Passport or original Nepali Citizenship Certificate.',
+          'Yes. Adult Nepali citizens can fly between Nepal and India with a valid passport or the original Nepali citizenship certificate. No visa is needed.',
+      },
+      {
+        question: 'Which ID do Indian citizens need to fly Delhi to Kathmandu?',
+        answer:
+          'A valid Indian passport or Election Commission voter ID card. Aadhaar is not accepted. Children and senior citizens have other accepted IDs; tell us who is travelling and we check before booking.',
+      },
+      {
+        question: 'Which airlines fly Kathmandu to Delhi nonstop?',
+        answer: 'Nepal Airlines, Air India and IndiGo fly nonstop in about 1 hour 40 minutes. We compare them for your date in one message.',
+      },
+      {
+        question: 'How much baggage is allowed from Kathmandu to Delhi?',
+        answer: 'It depends on the airline and fare: often 15 to 20 kg on IndiGo’s lower fares and 25 to 30 kg on Nepal Airlines and Air India, plus 7 kg cabin bag. We confirm it before you pay.',
+      },
+      {
+        question: 'Can I fly Kathmandu to Delhi and connect to Europe or America?',
+        answer: 'Yes. Delhi Terminal 3 has onward flights worldwide. On one ticket your bags are checked through; on separate tickets allow 4 to 5 hours. Nepali passport holders need the visa for the final country, not for India.',
       },
     ],
-    relatedSlugs: ['kathmandu-to-bhairahawa', 'kathmandu-to-pokhara', 'kathmandu-to-dubai'],
+    relatedSlugs: ['delhi-to-kathmandu', 'kathmandu-to-bhairahawa', 'kathmandu-to-dubai'],
   },
   {
     slug: 'pokhara-to-kathmandu',
@@ -707,7 +749,7 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
     faqs: [
       {
         question: 'Can my parents or family in Melbourne pay in AUD for my KTM–MEL ticket?',
-        answer: 'Yes. We issue invoices in NPR or AUD with Wise and bank transfer payment support.',
+        answer: 'Yes. Your invoice can be in NPR or AUD, with bank transfer or Wise, and it shows who receives the payment.',
       },
     ],
     relatedSlugs: ['kathmandu-to-sydney', 'kathmandu-to-tokyo', 'kathmandu-to-kuala-lumpur'],
@@ -775,6 +817,168 @@ export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
   },
 ];
 
+function shortCity(name: string): string {
+  return name.split(/ \(| \/|,/)[0].trim();
+}
+
+const BRAND_SUFFIX = ' | Nepal Flight Hub';
+
+function shortPrice(slug: string): string {
+  const fare = getRouteFare(slug);
+  if (!fare) return '';
+  const amount = fare.bandLow ?? fare.oneWayFrom;
+  if (fare.currency === 'NPR' && amount) return `from NPR ${amount.toLocaleString('en-US')}`;
+  return amount ? farePriceLine(fare) : '';
+}
+
+/**
+ * Titles follow how people in Nepal search: "Kathmandu to Sydney flight ticket price".
+ * Outbound and domestic routes get "Flight Ticket Price from NPR X"; flights home to
+ * Kathmandu keep their own titles.
+ */
+function retitle(route: FlightRouteSeo): FlightRouteSeo {
+  const from = shortCity(route.fromCity);
+  const to = shortCity(route.toCity);
+  const fromNepal = route.fromCode === 'KTM' || route.category === 'Domestic Nepal';
+  if (!fromNepal || route.toCode === 'MTN') return route;
+  const price = shortPrice(route.slug);
+  let title = `${from} to ${to} Flight Ticket Price${price ? ` ${price}` : ''}${BRAND_SUFFIX}`;
+  if (title.length > 76) title = `${from} to ${to} Ticket Price${price ? ` ${price}` : ''}${BRAND_SUFFIX}`;
+  if (!price) title = `${from} to ${to} Flight Ticket Price & Booking${BRAND_SUFFIX}`;
+  const out: FlightRouteSeo = { ...route, titleTag: title };
+  if (route.category === 'International' && route.fromCode === 'KTM') {
+    const airlines = route.airlines.slice(0, 2).map((a) => a.replace(/ \(.*\)/, '')).join(' and ');
+    const desc = (a: string) =>
+      `Air ticket from Nepal (Kathmandu) to ${to}${price ? ` ${price} one-way` : ''} on ${a}. Student and work fares, baggage checked, ticket on WhatsApp.`;
+    out.metaDescription = desc(airlines).length <= 160 ? desc(airlines) : desc(airlines.split(' and ')[0]);
+  }
+  return out;
+}
+
+/** Existing pages: apply upgrades and the Nepali section. */
+function withPriceTitle(route: FlightRouteSeo): FlightRouteSeo {
+  const upgraded = { ...route, ...(AU_OUTBOUND_UPGRADES[route.slug] ?? {}) };
+  const nepali = EXISTING_DOMESTIC_NEPALI[route.slug];
+  if (nepali && !upgraded.nepali) upgraded.nepali = nepali;
+  return upgraded;
+}
+
+/**
+ * Most people in Nepal search in English or Romanized Nepali ("ticket kati ho"), not Devanagari.
+ * One natural Romanized Nepali FAQ on routes bought from Nepal (no mountain/STOL routes).
+ */
+function withRomanNepaliFaq(route: FlightRouteSeo): FlightRouteSeo {
+  const fare = getRouteFare(route.slug);
+  const amount = fare?.bandLow ?? fare?.oneWayFrom;
+  const fromNepal = ['KTM', 'PKR'].includes(route.fromCode);
+  const stol = ['LUA', 'JMO', 'MTN'].includes(route.toCode);
+  if (!fromNepal || stol || fare?.currency !== 'NPR' || !amount) return route;
+  const from = shortCity(route.fromCity);
+  const to = shortCity(route.toCity);
+  const price = `NPR ${amount.toLocaleString('en-US')}`;
+  const faq =
+    route.category === 'Domestic Nepal'
+      ? {
+          question: `${from} ${to} flight ticket kati ho?`,
+          answer: `${from} bata ${to} jane flight ko ticket price ${price} dekhi suru huncha (${FARES_CHECKED_ON} ma check gareko). Air ticket ko price date ra seat anusar pharak parcha, tyesaile aaja ko price WhatsApp ma sodhnus: +977 9857619999. Hami Nepali ma pani kura garchhau.`,
+        }
+      : {
+          question: `${from} bata ${to} jane flight ticket kati parcha?`,
+          answer: `Nepal bata ${to} jane air ticket ${price} dekhi parcha (one-way, ${FARES_CHECKED_ON} ma check gareko). Ticket price date, airline ra baggage anusar pharak parcha. Date pathaunus, aaja ko price WhatsApp ma pathaunchhau: +977 9857619999.`,
+        };
+  if (route.faqs.some((f) => f.question === faq.question)) return route;
+  return { ...route, faqs: [route.faqs[0], faq, ...route.faqs.slice(1)].filter(Boolean) };
+}
+
+/** Routes mostly bought by foreign trekkers: titles follow how visitors search. */
+const VISITOR_TITLES: Record<string, { title: string; description: string; h1?: string }> = {
+  'kathmandu-to-lukla': {
+    title: 'Lukla Flight Booking: Kathmandu & Ramechhap to Lukla | Nepal Flight Hub',
+    description:
+      'Lukla flight booking with a live agent: Kathmandu or Ramechhap to Lukla from about US$195 one-way (foreign passport), 15 kg baggage, delay and buffer-day tips.',
+  },
+  'lukla-to-kathmandu': {
+    title: 'Lukla to Kathmandu Flight Booking for Trekkers | Nepal Flight Hub',
+    description:
+      'Book your Lukla to Kathmandu or Ramechhap flight after the Everest trek. Foreigner USD and Nepali NPR fares, buffer-day advice and rebooking when weather cancels.',
+  },
+  'pokhara-to-jomsom': {
+    title: 'Pokhara to Jomsom Flight Booking from US$135 | Nepal Flight Hub',
+    description:
+      'Pokhara to Jomsom flight booking for Annapurna and Muktinath: about US$135–160 one-way for foreign passports, Nepali/Indian fares on request, 15 kg baggage.',
+  },
+  'everest-mountain-flight': {
+    h1: 'Everest Mountain Flight from Kathmandu (Buddha Air & Yeti Airlines)',
+    title: 'Everest Mountain Flight: Buddha Air & Yeti Airlines | Nepal Flight Hub',
+    description:
+      'Everest mountain flight from Kathmandu on Buddha Air or Yeti Airlines: one hour, a window seat each, about US$235–260 (foreign passport). NPR fares for Nepalis.',
+  },
+  // Search Console week 1 (Dec 2026): pages with impressions but no clicks.
+  // Titles mirror the exact queries people typed (city alias + "flight" + NPR price).
+  'kathmandu-to-pokhara': {
+    h1: 'Kathmandu to Pokhara Flight: Ticket Price Today & Airlines',
+    title: 'Kathmandu to Pokhara Flight Price Today: NPR 5,515+ | Nepal Flight Hub',
+    description:
+      'Kathmandu to Pokhara flight in 25 minutes on Buddha Air, Yeti or Shree from NPR 5,515. Send your date on WhatsApp for today’s lowest fare. Pay by eSewa/Khalti.',
+  },
+  'pokhara-to-kathmandu': {
+    h1: 'Pokhara to Kathmandu Flight: Ticket Price Today & Airlines',
+    title: 'Pokhara to Kathmandu Flight Price Today: NPR 5,515+ | Nepal Flight Hub',
+    description:
+      'Pokhara to Kathmandu flight from NPR 5,515 on Buddha Air, Yeti or Shree, several flights a day. Send your date on WhatsApp for today’s fare; pay by eSewa/Khalti.',
+  },
+  'kathmandu-to-bharatpur': {
+    h1: 'Kathmandu to Chitwan (Bharatpur) Flight: Ticket Price & Airlines',
+    title: 'Kathmandu to Chitwan (Bharatpur) Flight from NPR 3,885 | Nepal Flight Hub',
+    description:
+      'Kathmandu to Chitwan flight: land at Bharatpur in about 20 minutes, from NPR 3,885. Sauraha is about 30 minutes by road. Get today’s fare on WhatsApp in minutes.',
+  },
+  'kathmandu-to-bhairahawa': {
+    h1: 'Kathmandu to Bhairahawa (Lumbini) Flight Price & Airlines',
+    title: 'Kathmandu to Bhairahawa (Lumbini) Flight Price from NPR 7,006',
+    description:
+      'Kathmandu to Bhairahawa flight price from NPR 7,006 on Buddha Air, Yeti and Shree. Gautam Buddha Airport is near Lumbini and Sunauli. Fare on WhatsApp.',
+  },
+  'kathmandu-to-dhangadhi': {
+    h1: 'Kathmandu to Dhangadhi Flight: Ticket Price & Airlines',
+    title: 'Kathmandu to Dhangadhi Flight Price Today: NPR 14,457+',
+    description:
+      'Kathmandu to Dhangadhi flight from NPR 14,457 on Buddha Air and Shree, for Kailali and Far-West trips. Send your date on WhatsApp for today’s lowest fare.',
+  },
+  'kathmandu-to-biratnagar': {
+    h1: 'Kathmandu to Biratnagar Flight: Ticket Price & Airlines',
+    title: 'Kathmandu to Biratnagar Flight Price Today: NPR 8,088+',
+    description:
+      'Kathmandu to Biratnagar flight from NPR 8,088 on Buddha Air, Yeti and Shree, many flights a day. Send your date on WhatsApp for today’s fare; pay by eSewa/Khalti.',
+  },
+  'kathmandu-to-sydney': {
+    h1: 'Kathmandu to Sydney Flight Ticket Price & Student Fares',
+    title: 'Kathmandu to Sydney Flight Ticket Price from NPR 84,000',
+    description:
+      'Kathmandu to Sydney flight ticket from NPR 84,000 one-way via Kuala Lumpur and other hubs. Student baggage checked before you pay. Send your date on WhatsApp.',
+  },
+  'kathmandu-to-dubai': {
+    h1: 'Kathmandu to Dubai Flight Ticket Price (Direct Flights)',
+    title: 'Kathmandu to Dubai Flight Price from NPR 28,000 | Nepal Flight Hub',
+    description:
+      'Kathmandu to Dubai flight from NPR 28,000 one-way, direct on Flydubai or Nepal Airlines. Work visa and baggage checked before you pay. Fare on WhatsApp.',
+  },
+};
+
+function visitorTitle(route: FlightRouteSeo): FlightRouteSeo {
+  const v = VISITOR_TITLES[route.slug];
+  const extras = DELHI_EXTRAS[route.slug];
+  const out = v ? { ...route, titleTag: v.title, metaDescription: v.description, h1: v.h1 ?? route.h1 } : route;
+  const domestic = route.category === 'Domestic Nepal' ? domesticSections(route) : [];
+  const sections = [...(extras ?? []), ...(out.extraSections ?? []), ...domestic];
+  return sections.length ? { ...out, extraSections: sections } : out;
+}
+
+export const FLIGHT_ROUTE_SEO_PAGES: FlightRouteSeo[] = [
+  ...BASE_ROUTE_PAGES.map(withPriceTitle),
+  ...EXPANSION_ROUTE_PAGES.filter((r) => !BASE_ROUTE_PAGES.some((b) => b.slug === r.slug)),
+].map(retitle).map(visitorTitle).map(withRomanNepaliFaq);
+
 export function getFlightRouteBySlug(slug: string): FlightRouteSeo | undefined {
   return FLIGHT_ROUTE_SEO_PAGES.find((r) => r.slug === slug);
 }
@@ -796,9 +1000,42 @@ export const AIRLINE_CHECKIN_SEO_PAGES: AirlineCheckinSeo[] = CHECKIN_AIRLINES.m
   slug: slugifyAirlineName(airline.name),
 }));
 
-/** Only Nepal domestic, India corridor & featured Nepal-serving carriers are indexed in search engines */
+/** Carriers outside Nepal/India/Gulf/Australia that actually serve Nepali travellers (KTM or main transit hubs). */
+const NEPAL_MARKET_CARRIERS = new Set([
+  'Singapore Airlines',
+  'Thai Airways',
+  'ANA All Nippon Airways',
+  'Japan Airlines',
+  'Malaysia Airlines',
+  'Batik Air Malaysia',
+  'Cathay Pacific',
+  'Korean Air',
+  'AirAsia',
+  'Scoot',
+  'Biman Bangladesh',
+  'Druk Air',
+  'SriLankan Airlines',
+  'Air China',
+  'China Eastern',
+  'China Southern',
+  'Turkish Airlines',
+  'British Airways',
+]);
+
+/**
+ * Only check-in pages for airlines Nepali travellers actually fly are indexed.
+ * The rest stay live for visitors but are noindex and left out of the sitemap
+ * (thin pages for off-market carriers such as Ryanair or JetBlue dilute the site).
+ */
 export function isIndexableCheckinAirline(airline: CheckInAirline): boolean {
-  return airline.region === 'Nepal Domestic' || airline.region === 'India' || Boolean(airline.featured);
+  return (
+    airline.region === 'Nepal Domestic' ||
+    airline.region === 'India' ||
+    airline.region === 'Gulf & Middle East' ||
+    airline.region === 'Australia' ||
+    Boolean(airline.featured) ||
+    NEPAL_MARKET_CARRIERS.has(airline.name)
+  );
 }
 
 export function getAirlineCheckinBySlug(slug: string): AirlineCheckinSeo | undefined {
@@ -854,9 +1091,26 @@ export const ROUTE_LABEL_TO_PATH: Record<string, string> = {
   'Nepal Treks': '/treks',
   'Holiday Packages': '/vacations',
   'Flight Deals': '/flights',
-  'Student Flight Deals': '/flights/kathmandu-to-sydney',
-  'Student & Study Abroad Fares': '/flights/kathmandu-to-sydney',
-  'Student Extra-Baggage Fares': '/flights/kathmandu-to-sydney',
+  'Student Flight Deals': '/student-flights-nepal-to-australia',
+  'Student & Study Abroad Fares': '/student-flights-nepal-to-australia',
+  'Student Extra-Baggage Fares': '/student-flights-nepal-to-australia',
+  'Australia to Nepal Flights': '/australia-to-nepal-flights',
+  'Pay from Australia': '/pay-from-australia',
+  'Request a Fare': '/fare-request',
+  'Domestic Flights for Tourists': '/domestic-flights-nepal-for-tourists',
+  'Trekking Flights (USD)': '/nepal-trekking-flights',
+  'Nepal Flights for Indians': '/nepal-domestic-flights-for-indians',
+  'Personal Travel Agent (VIP & Business)': '/personal-travel-agent-nepal',
+  'Kathmandu to Melbourne': '/flights/kathmandu-to-melbourne',
+  'Kathmandu to Riyadh': '/flights/kathmandu-to-riyadh',
+  'Sydney to Kathmandu': '/flights/sydney-to-kathmandu',
+  'Melbourne to Kathmandu': '/flights/melbourne-to-kathmandu',
+  'Brisbane to Kathmandu': '/flights/brisbane-to-kathmandu',
+  'Perth to Kathmandu': '/flights/perth-to-kathmandu',
+  'Adelaide to Kathmandu': '/flights/adelaide-to-kathmandu',
+  'Doha to Kathmandu': '/flights/doha-to-kathmandu',
+  'Dubai to Kathmandu': '/flights/dubai-to-kathmandu',
+  'Kuala Lumpur to Kathmandu': '/flights/kuala-lumpur-to-kathmandu',
   'Australia & Japan Fares': '/flights/kathmandu-to-tokyo',
   'Foreign Employment & Labor Fares': '/flights/kathmandu-to-doha',
   'Online Self Check-In': '/web-check-in',

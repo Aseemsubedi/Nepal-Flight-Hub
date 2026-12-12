@@ -1,3 +1,4 @@
+import { COMPANY } from '../config/siteConfig';
 import { ShieldCheck } from 'lucide-react';
 import { BRAND } from '../data/travelData';
 import './SeoPages.css';
@@ -283,6 +284,14 @@ export function TermsPage({ onNavigate }: TermsPageProps) {
                 reservations and travel-related services.
               </li>
               <li>
+                When you send a fare request or quote form on this website, the details you enter
+                (name, phone, route, dates, passengers and the page you were on) are stored in our
+                private, PIN-protected inquiry desk on our own website hosting, so we can reply even
+                if a WhatsApp message is missed. Only our booking team can see them. They are used only to answer
+                your inquiry and book your travel, never sold. To have your details deleted, message
+                us on WhatsApp or email us.
+              </li>
+              <li>
                 Personal information will be handled in accordance with our Privacy Policy and
                 applicable Nepalese laws.
               </li>
@@ -349,7 +358,10 @@ export function TermsPage({ onNavigate }: TermsPageProps) {
                 <strong>Legal Operating Company:</strong> {BRAND.legalOperator}
               </li>
               <li>
-                <strong>Business Registration:</strong> Registered in Nepal.
+                <strong>Business Registration:</strong> Registered in Nepal, Reg. No. {COMPANY.registrationNo}.
+              </li>
+              <li>
+                <strong>PAN:</strong> {COMPANY.panVat}
               </li>
             </ul>
             <p style={{ margin: '10px 0 0', fontSize: '0.92rem', color: '#334155' }}>

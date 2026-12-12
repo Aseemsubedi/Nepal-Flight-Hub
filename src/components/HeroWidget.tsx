@@ -29,6 +29,7 @@ import { CHECKIN_AIRLINES } from '../data/airlinesCheckin';
 import { AirlineLogo } from './AirlineLogo';
 import { AirportAutocomplete, loadGlobalAirports } from './AirportAutocomplete';
 import { submitLeadNotification } from '../services/leadDelivery';
+import { rememberSearch, saveLeadToSheet } from '../services/leadSheet';
 import './HeroWidget.css';
 
 const TOUR_TYPES = [
@@ -207,6 +208,16 @@ export function HeroWidget({
     if (flightScope === 'domestic') {
       const origin = domesticFrom || 'KATHMANDU';
       const destination = domesticTo || 'POKHARA';
+      rememberSearch({
+        from: origin,
+        to: destination,
+        departDate,
+        returnDate: tripType === 'roundtrip' ? returnDate : '',
+        tripType: tripType === 'roundtrip' ? 'Return' : 'One-way',
+        passengers: `${domesticAdults} adult(s), ${domesticChildren} child(ren)`,
+        nationality: domesticNationality,
+        travellerType: 'Domestic flight (home search)',
+      });
       startPreloadedFlightQuote(
         `Checking live seats & fares for ${origin} → ${destination} across Buddha, Yeti, Shree & Tara Air...`,
         {
@@ -246,6 +257,19 @@ export function HeroWidget({
 
     const originLabel = fromCity || 'Kathmandu (KTM)';
     const destLabel = toCity.trim();
+    rememberSearch({
+      from: originLabel,
+      to: destLabel,
+      departDate,
+      returnDate: tripType === 'roundtrip' ? returnDate : '',
+      tripType: tripType === 'roundtrip' ? 'Return' : 'One-way',
+      passengers: paxParts.join(', '),
+      travellerType: fareCategory,
+      nationality: nepalCitizenBenefit ? 'Nepali (citizen fare)' : '',
+      cabinClass,
+      airline: preferredAirline,
+      notes: directFlightOnly ? 'Direct flights only' : '',
+    });
 
     startPreloadedFlightQuote(
       `Checking live fares & baggage for ${originLabel} → ${destLabel} across partner airlines...`,
@@ -303,6 +327,17 @@ export function HeroWidget({
       details: summaryText,
     });
 
+    saveLeadToSheet({
+      source: 'Visa form',
+      name: visaName,
+      phone: visaPhone,
+      email: visaEmail,
+      to: visaCountry,
+      departDate: visaDate,
+      passengers: String(visaApplicants),
+      nationality: passportCountry,
+      notes: `Visa type: ${visaType}`,
+    });
     setVisaSuccess({
       msg: `Thank you, ${visaName}! A real Nepal Flight Hub visa specialist will call ${visaPhone} within 15 minutes for ${visaCountry} (${visaType} · ${passportCountry} · ${visaApplicants} applicant${visaApplicants > 1 ? 's' : ''}).`,
       waUrl,
@@ -352,6 +387,20 @@ export function HeroWidget({
       details: orderLines.join('\n'),
     });
 
+    saveLeadToSheet({
+      source: 'Holiday / tour form',
+      name: vacName,
+      phone: vacPhone,
+      email: vacEmail,
+      from: vacFromCity,
+      to: destLabel,
+      departDate: vacStartDate,
+      returnDate: vacEndDate,
+      passengers: `${vacAdults} adult(s), ${vacChildren} child(ren)`,
+      notes: [`Tour: ${selectedTourOption}`, `Stay: ${vacStayTier}`, `Transport: ${vacTransport}`, vacNotes.trim()]
+        .filter(Boolean)
+        .join(' | '),
+    });
     setVacSuccess({
       msg: `Request received for ${destLabel}! Our real travel specialists will send your full itinerary & quote and call ${vacPhone} within 15 minutes.`,
       waUrl,
@@ -367,10 +416,11 @@ export function HeroWidget({
       <div className="hero-overlay" aria-hidden="true" />
       <div className="container hero-content">
         <h1 className="hero-title">
-          Talk to a Real Travel Expert. Book Domestic, International Flights &amp; Visa Assistance.
+          Air Tickets from Nepal: International &amp; Domestic Flights, Booked by Real Agents
         </h1>
         <p className="hero-subtitle">
-          No AI bots or scripted replies — real travel experts at{' '}
+          Kathmandu to Australia, Dubai, Qatar, Malaysia, Korea, Japan, UK and India, plus every
+          domestic route. Student and work fares checked against your visa. Real travel experts at{' '}
           <a href={BRAND.phoneHref} className="hero-phone-highlight">
             {BRAND.phoneDisplay}
           </a>{' '}

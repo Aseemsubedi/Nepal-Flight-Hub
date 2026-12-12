@@ -17,9 +17,13 @@ export interface TravelGuide {
   keyTakeaways: string[];
   relatedLinks: { label: string; path: string }[];
   faqs: { question: string; answer: string }[];
+  /** html lang for non-English guides, e.g. 'ne' */
+  lang?: string;
+  /** Slug of the matching guide in the other language (hreflang pair) */
+  pairSlug?: string;
 }
 
-export const TRAVEL_GUIDES: TravelGuide[] = [
+const BASE_GUIDES: TravelGuide[] = [
   {
     slug: 'human-agent-vs-booking-apps',
     category: 'Smart Booking Guide',
@@ -342,6 +346,11 @@ export const TRAVEL_GUIDES: TravelGuide[] = [
     ],
   },
 ];
+
+import { EXTRA_GUIDES } from './guidesExtra';
+import { MONTH2_GUIDES } from './guidesMonth2';
+
+export const TRAVEL_GUIDES: TravelGuide[] = [...MONTH2_GUIDES, ...EXTRA_GUIDES, ...BASE_GUIDES];
 
 export function getGuideBySlug(slug: string): TravelGuide | undefined {
   return TRAVEL_GUIDES.find((g) => g.slug === slug);

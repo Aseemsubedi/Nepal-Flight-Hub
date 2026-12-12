@@ -2,9 +2,12 @@ import { useState } from 'react';
 import { ArrowRight, ExternalLink, MessageCircle, Phone, Search } from 'lucide-react';
 import {
   AIRLINE_CHECKIN_SEO_PAGES,
+  FLIGHT_ROUTE_SEO_PAGES,
   getAirlineCheckinBySlug,
   type AirlineCheckinSeo,
+  type FlightRouteSeo,
 } from '../data/seoRoutes';
+import { trackEvent, whatsappLink } from '../services/tracking';
 import { CHECKIN_REGIONS, CHECKIN_WINDOWS } from '../data/airlinesCheckin';
 import { BRAND } from '../data/travelData';
 import { AirlineLogo } from './AirlineLogo';
@@ -197,6 +200,23 @@ export function WebCheckInPage({ slug, onNavigate, onOpenInquiry }: WebCheckInPa
   );
 }
 
+const NEPAL_CODES = new Set(['KTM', 'PKR', 'BWA', 'BIR', 'BHR', 'DHI', 'KEP', 'JKR', 'BDP', 'TMI', 'LUA', 'JMO', 'SIF']);
+
+/** Route pages flown by this airline, flights from Nepal first (people search the airline, then book the route). */
+function routesForAirline(airline: AirlineCheckinSeo): FlightRouteSeo[] {
+  const name = airline.name.toLowerCase();
+  const code = `(${airline.code.toLowerCase()})`;
+  const matches = FLIGHT_ROUTE_SEO_PAGES.filter((r) =>
+    r.airlines.some((a) => {
+      const l = a.toLowerCase();
+      return l.includes(code) || l.startsWith(name) || l.includes(name);
+    }),
+  );
+  const rank = (r: FlightRouteSeo) =>
+    (NEPAL_CODES.has(r.fromCode) ? 0 : 2) + (/direct|non-?stop/i.test(r.flightDuration) || r.category === 'Domestic Nepal' ? 0 : 1);
+  return [...matches].sort((a, b) => rank(a) - rank(b)).slice(0, 8);
+}
+
 function SingleAirlineCheckInView({
   airline,
   onNavigate,
@@ -216,6 +236,9 @@ function SingleAirlineCheckInView({
   const siblingAirlines = AIRLINE_CHECKIN_SEO_PAGES.filter(
     (a) => a.region === airline.region && a.slug !== airline.slug,
   ).slice(0, 6);
+
+  const airlineRoutes = routesForAirline(airline);
+  const fareMessage = `Namaste Nepal Flight Hub, I want today's fare on ${airline.name} (${airline.code}).\nFrom:\nTo:\nDate:\nPassengers:`;
 
   return (
     <main id="main-content">
@@ -396,6 +419,50 @@ function SingleAirlineCheckInView({
             </ul>
           </div>
         </div>
+
+        {airlineRoutes.length > 0 && (
+          <div className="seo-info-box" style={{ marginBottom: 24 }}>
+            <h2 className="seo-box-heading">Book your next {airline.name} flight from Nepal</h2>
+            <p style={{ margin: '0 0 12px', fontSize: '0.93rem', color: '#334155' }}>
+              Fares, baggage and flight times on the routes where we book {airline.name}:
+            </p>
+            <div className="seo-airline-directory-grid">
+              {airlineRoutes.map((r) => (
+                <a
+                  key={r.slug}
+                  href={`/flights/${r.slug}`}
+                  className="seo-airline-dir-card"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    trackEvent('checkin_route_click', { airline: airline.code, route: r.slug });
+                    onNavigate(`/flights/${r.slug}`);
+                  }}
+                >
+                  <span className="seo-airline-dir-name">
+                    <strong>
+                      {r.fromCity} to {r.toCity} flights
+                    </strong>
+                    <span>
+                      {r.fromCode} → {r.toCode} · {r.flightDuration}
+                    </span>
+                  </span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+            <a
+              href={whatsappLink(fareMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="seo-hero-wa-btn"
+              style={{ height: 42, marginTop: 14, display: 'inline-flex' }}
+              onClick={() => trackEvent('whatsapp_click', { source: 'checkin_fare', airline: airline.code })}
+            >
+              <MessageCircle size={15} aria-hidden="true" />
+              <span>Get today's {airline.name} fare on WhatsApp</span>
+            </a>
+          </div>
+        )}
 
         {siblingAirlines.length > 0 && (
           <>

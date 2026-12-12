@@ -1,9 +1,13 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './App';
-import { getAllPrerenderPaths, getPageMetaAndSchema, getSitemapPaths } from './seo/pageMeta';
+import {
+  getAllRenderTargets,
+  getPageMetaAndSchema,
+  getSitemapPaths,
+} from './seo/pageMeta';
 
-export { getAllPrerenderPaths, getSitemapPaths };
+export { getAllRenderTargets as getAllPrerenderPaths, getSitemapPaths };
 
 export function render(pathname = '/') {
   const appHtml = renderToString(

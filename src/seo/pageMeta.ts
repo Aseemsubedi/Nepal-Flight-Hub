@@ -15,11 +15,20 @@ import {
 } from '../data/seoServices';
 import { TRAVEL_GUIDES, getGuideBySlug } from '../data/guidesData';
 import { buildGlobalEntityNodes, buildStructuredDataGraph } from './structuredData';
+import { LANDING_PAGES, getLandingPage } from '../data/landingPages';
+import { isIndexableCheckinAirline } from '../data/seoRoutes';
+import { NEPALI_ROUTE_SLUGS, getNepaliRoutePage, nepaliPathFor } from '../data/nepaliPages';
+
+const NOINDEX_ROBOTS = 'noindex, follow';
 
 const SITE_URL = `https://${BRAND.domain}`;
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 export interface PageMetaInfo {
+  /** hreflang alternates (en / ne / x-default) */
+  alternates?: { hreflang: string; href: string }[];
+  /** html lang attribute, default "en" */
+  lang?: string;
   title: string;
   description: string;
   canonical: string;
@@ -58,7 +67,7 @@ function extractNumericPrice(raw: string): string | undefined {
 }
 
 export function normalizePathname(rawPath: string): string {
-  const withoutQuery = rawPath.split(/[?#]/)[0] || '/';
+  const withoutQuery = (rawPath.split(/[?#]/)[0] || '/').replace(/(\/index)?\.html$/, '') || '/';
   if (withoutQuery === '/') return '/';
   return withoutQuery.replace(/\/+$/, '') || '/';
 }
@@ -74,6 +83,8 @@ export function getAllPrerenderPaths(): string[] {
     '/web-check-in',
     '/contact',
     '/terms-and-conditions',
+    ...LANDING_PAGES.map((p) => p.path),
+    ...NEPALI_ROUTE_SLUGS.map((slug) => `/ne/flights/${slug}`),
     ...FLIGHT_ROUTE_SEO_PAGES.map((r) => `/flights/${r.slug}`),
     ...VISA_ASSISTANCE_SEO_PAGES.map((v) => `/visa-assistance/${v.slug}`),
     ...TREK_SEO_PAGES.map((t) => `/treks/${t.slug}`),
@@ -83,13 +94,109 @@ export function getAllPrerenderPaths(): string[] {
   ];
 }
 
-export function getSitemapPaths(): string[] {
-  return getAllPrerenderPaths();
+/** Prerendered paths plus the 404 page (written to dist/404.html). */
+export function getAllRenderTargets(): string[] {
+  return [...getAllPrerenderPaths(), '/404'];
 }
 
-export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
+let knownPathSet: Set<string> | undefined;
+
+/** True when the path is a real page. Unknown paths render the 404 page. */
+export function isKnownPath(rawPath: string): boolean {
+  if (!knownPathSet) knownPathSet = new Set(getAllPrerenderPaths());
+  return knownPathSet.has(normalizePathname(rawPath));
+}
+
+/** Only indexable pages go in the sitemap (off-market airline check-in pages are noindex). */
+export function getSitemapPaths(): string[] {
+  return getAllPrerenderPaths().filter((p) => {
+    if (!p.startsWith('/web-check-in/')) return true;
+    const airline = getAirlineCheckinBySlug(p.replace('/web-check-in/', ''));
+    return airline ? isIndexableCheckinAirline(airline) : false;
+  });
+}
+
+function basePageMeta(rawPathname: string): PageMetaInfo {
   const pathname = normalizePathname(rawPathname);
   const orgId = `${SITE_URL}/#organization`;
+
+  const landing = getLandingPage(pathname);
+  if (landing) {
+    const canonical = `${SITE_URL}${landing.path}`;
+    return {
+      title: landing.title,
+      description: landing.description,
+      canonical,
+      robots: INDEX_ROBOTS,
+      ...(landing.lang ? { lang: landing.lang } : {}),
+      ...(landing.alternates ? { alternates: landing.alternates } : {}),
+      jsonLd: serializeJson({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebPage',
+            '@id': `${canonical}#webpage`,
+            url: canonical,
+            name: landing.title,
+            description: landing.description,
+            inLanguage: landing.lang ?? 'en',
+            isPartOf: { '@id': `${SITE_URL}/#website` },
+            about: { '@id': orgId },
+          },
+          ...(landing.offers && landing.offers.length > 0
+            ? [
+                {
+                  '@type': 'Service',
+                  '@id': `${canonical}#service`,
+                  name: landing.h1,
+                  serviceType: 'Flight ticket booking',
+                  provider: { '@id': orgId },
+                  areaServed: { '@type': 'Country', name: 'Nepal' },
+                  offers: landing.offers.map((o) => ({
+                    '@type': 'AggregateOffer',
+                    name: o.name,
+                    lowPrice: o.low,
+                    highPrice: o.high,
+                    priceCurrency: o.currency,
+                    availability: 'https://schema.org/InStock',
+                    url: canonical,
+                  })),
+                },
+              ]
+            : []),
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: landing.homeLabel ?? 'Home', item: `${SITE_URL}/` },
+              { '@type': 'ListItem', position: 2, name: landing.breadcrumb, item: canonical },
+            ],
+          },
+          ...(landing.faqs.length > 0
+            ? [
+                {
+                  '@type': 'FAQPage',
+                  mainEntity: landing.faqs.map((f) => ({
+                    '@type': 'Question',
+                    name: f.question,
+                    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+                  })),
+                },
+              ]
+            : []),
+        ],
+      }),
+    };
+  }
+
+  if (pathname !== '/' && !isKnownPath(pathname)) {
+    return {
+      title: `Page not found | ${BRAND.name}`,
+      description: 'This page does not exist. See all Nepal Flight Hub flight routes or message us on WhatsApp.',
+      canonical: `${SITE_URL}/404`,
+      robots: 'noindex, nofollow',
+      jsonLd: serializeJson({ '@context': 'https://schema.org', '@graph': [] }),
+    };
+  }
 
   if (pathname === '/terms-and-conditions') {
     const title = 'Terms & Conditions | Nepal Flight Hub';
@@ -165,11 +272,24 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
     const guide = getGuideBySlug(slug);
     if (guide) {
       const canonical = `${SITE_URL}/guides/${guide.slug}`;
+      const pair = guide.pairSlug ? getGuideBySlug(guide.pairSlug) : undefined;
+      const enUrl = pair ? (guide.lang ? `${SITE_URL}/guides/${pair.slug}` : canonical) : '';
+      const neUrl = pair ? (guide.lang ? canonical : `${SITE_URL}/guides/${pair.slug}`) : '';
       return {
         title: guide.titleTag,
         description: guide.metaDescription,
         canonical,
         robots: INDEX_ROBOTS,
+        ...(guide.lang ? { lang: guide.lang } : {}),
+        ...(pair
+          ? {
+              alternates: [
+                { hreflang: 'en', href: enUrl },
+                { hreflang: 'ne', href: neUrl },
+                { hreflang: 'x-default', href: enUrl },
+              ],
+            }
+          : {}),
         jsonLd: serializeJson({
           '@context': 'https://schema.org',
           '@graph': [
@@ -178,6 +298,7 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
               '@id': `${canonical}#article`,
               headline: guide.h1,
               description: guide.metaDescription,
+              inLanguage: guide.lang ?? 'en',
               datePublished: guide.publishedDate,
               dateModified: guide.publishedDate,
               author: { '@id': orgId },
@@ -576,9 +697,9 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
   }
 
   if (pathname === '/flights') {
-    const title = 'Flight Routes Nepal — Domestic & Intl | Nepal Flight Hub';
+    const title = 'All Flight Routes from Nepal: Ticket Prices by Route | Nepal Flight Hub';
     const description =
-      'Book domestic Nepal flights (Buddha, Yeti, Shree, Tara) and global airfares with 40kg student baggage and 24/7 human support (+977 9857619999).';
+      'Every route we book from Nepal: Australia, Gulf, Malaysia, Korea, Japan, UK, India and all domestic Nepal flights, with dated NPR ticket prices and WhatsApp booking.';
     const canonical = `${SITE_URL}/flights`;
 
     return {
@@ -728,7 +849,7 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
         title,
         description,
         canonical,
-        robots: INDEX_ROBOTS,
+        robots: isIndexableCheckinAirline(airline) ? INDEX_ROBOTS : NOINDEX_ROBOTS,
         jsonLd: serializeJson({
           '@context': 'https://schema.org',
           '@graph': [
@@ -767,7 +888,7 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
                   '@type': 'HowToStep',
                   position: 1,
                   name: 'Locate your 6-character PNR',
-                  text: `Find your 6-character PNR / Booking Reference and passenger Last Name on your ${airline.name} e-ticket issued by Nepal Flight Hub.`,
+                  text: `Find your 6-character PNR / Booking Reference and passenger Last Name on your ${airline.name} e-ticket.`,
                 },
                 {
                   '@type': 'HowToStep',
@@ -790,11 +911,80 @@ export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
   }
 
   return {
-    title: 'Nepal Flight Hub | Nepal Domestic & International Flights',
+    title: 'Air Ticket Nepal: International & Domestic Flights | Nepal Flight Hub',
     description:
-      '24/7 Nepal flight booking desk in Kushma, Parbat. Book Buddha, Yeti & Shree domestic flights, 40kg student airfares, airline check-in & visas.',
+      'Air tickets from Nepal to Australia, Dubai, Qatar, Malaysia, Korea, Japan and India, plus domestic flights. Student and work fares, real agents 24/7, eSewa and Khalti.',
     canonical: `${SITE_URL}/`,
     robots: INDEX_ROBOTS,
     jsonLd: serializeJson(buildStructuredDataGraph()),
   };
+}
+
+function hreflangPair(slug: string): PageMetaInfo['alternates'] {
+  const en = `${SITE_URL}/flights/${slug}`;
+  const ne = `${SITE_URL}/ne/flights/${slug}`;
+  return [
+    { hreflang: 'en', href: en },
+    { hreflang: 'ne', href: ne },
+    { hreflang: 'x-default', href: en },
+  ];
+}
+
+export function getPageMetaAndSchema(rawPathname: string): PageMetaInfo {
+  const pathname = normalizePathname(rawPathname);
+
+  if (pathname.startsWith('/ne/flights/')) {
+    const slug = pathname.replace('/ne/flights/', '');
+    const page = getNepaliRoutePage(slug);
+    if (page) {
+      const canonical = `${SITE_URL}${pathname}`;
+      return {
+        title: page.title,
+        description: page.description,
+        canonical,
+        robots: INDEX_ROBOTS,
+        lang: 'ne',
+        alternates: hreflangPair(slug),
+        jsonLd: serializeJson({
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              '@id': `${canonical}#webpage`,
+              url: canonical,
+              name: page.title,
+              description: page.description,
+              inLanguage: 'ne',
+              isPartOf: { '@id': `${SITE_URL}/#website` },
+              about: { '@id': `${SITE_URL}/#organization` },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'गृहपृष्ठ', item: `${SITE_URL}/` },
+                { '@type': 'ListItem', position: 2, name: 'उडानहरू', item: `${SITE_URL}/flights` },
+                { '@type': 'ListItem', position: 3, name: page.h1, item: canonical },
+              ],
+            },
+            {
+              '@type': 'FAQPage',
+              inLanguage: 'ne',
+              mainEntity: page.faqs.map((f) => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: { '@type': 'Answer', text: f.answer },
+              })),
+            },
+          ],
+        }),
+      };
+    }
+  }
+
+  const meta = basePageMeta(pathname);
+  if (pathname.startsWith('/flights/')) {
+    const slug = pathname.replace('/flights/', '');
+    if (nepaliPathFor(slug)) return { ...meta, alternates: hreflangPair(slug) };
+  }
+  return meta;
 }

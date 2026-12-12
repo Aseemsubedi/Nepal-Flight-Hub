@@ -49,7 +49,7 @@ export const OTA_VS_GDS_COMPARISON: OtaComparisonRow[] = [
 
 export const GDS_ROUTE_INTEL: Record<string, GdsRouteIntel> = {
   'kathmandu-to-pokhara': {
-    indicativeWindow: 'NPR 4,800 – 8,200* (Nepali) · USD 105 – 115* (Foreign)',
+    indicativeWindow: 'NPR 5,515 – 8,605* (Nepali) · USD 105 – 115* (Foreign)',
     otaLoopholeTitle: 'Direct Domestic Fares + Kushma & Parbat Pickup Coordination',
     otaLoopholeCopy:
       'Booking portals add checkout fees and cannot match Pokhara landing times with immediate Kushma, Baglung, Beni, or Muktinath jeep transfers — our local team arranges both together.',
@@ -58,27 +58,27 @@ export const GDS_ROUTE_INTEL: Record<string, GdsRouteIntel> = {
         carrier: 'Buddha Air (U4)',
         routing: 'KTM → PKR · 25m Nonstop (ATR-72)',
         baggage: '15–20 kg + 5 kg cabin',
-        indicativeRange: 'NPR 5,100 – 8,200*',
+        indicativeRange: 'NPR 5,515 – 8,605*',
         gdsPerk: 'Most daily departures · Right-side mountain view seat request',
       },
       {
         carrier: 'Yeti Airlines (YT)',
         routing: 'KTM → PKR · 25m Nonstop (ATR-72)',
         baggage: '15–20 kg + 5 kg cabin',
-        indicativeRange: 'NPR 4,900 – 7,900*',
+        indicativeRange: 'NPR 5,515 – 8,605*',
         gdsPerk: 'Promo fare seats checked across morning & afternoon flights',
       },
       {
         carrier: 'Shree Airlines (N9)',
         routing: 'KTM → PKR · 25m Nonstop (Q400/CRJ)',
         baggage: '15–20 kg + 5 kg cabin',
-        indicativeRange: 'NPR 4,800 – 7,800*',
+        indicativeRange: 'NPR 5,515 – 8,605*',
         gdsPerk: 'Fast Q400/jet flight · Family & group seat coordination',
       },
     ],
   },
   'pokhara-to-kathmandu': {
-    indicativeWindow: 'NPR 4,800 – 8,200* (Nepali) · USD 105 – 115* (Foreign)',
+    indicativeWindow: 'NPR 5,515 – 8,605* (Nepali) · USD 105 – 115* (Foreign)',
     otaLoopholeTitle: 'Safe Buffer Timing for Onward International Flights from Kathmandu',
     otaLoopholeCopy:
       'Afternoon wind can delay Pokhara flights. Our travel desk schedules reliable morning departures with proper buffer time before your international check-in at TIA Kathmandu.',
@@ -87,27 +87,27 @@ export const GDS_ROUTE_INTEL: Record<string, GdsRouteIntel> = {
         carrier: 'Buddha Air (U4)',
         routing: 'PKR → KTM · 25m Nonstop',
         baggage: '15–20 kg + 5 kg cabin',
-        indicativeRange: 'NPR 5,100 – 8,200*',
+        indicativeRange: 'NPR 5,515 – 8,605*',
         gdsPerk: 'Dependable early-morning timing before international flights',
       },
       {
         carrier: 'Yeti Airlines (YT)',
         routing: 'PKR → KTM · 25m Nonstop',
         baggage: '15–20 kg + 5 kg cabin',
-        indicativeRange: 'NPR 4,900 – 7,900*',
+        indicativeRange: 'NPR 5,515 – 8,605*',
         gdsPerk: 'Left-side Himalayan view seating + fast e-ticket delivery',
       },
       {
         carrier: 'Shree Airlines (N9)',
         routing: 'PKR → KTM · 25m Nonstop',
         baggage: '15–20 kg + 5 kg cabin',
-        indicativeRange: 'NPR 4,800 – 7,800*',
+        indicativeRange: 'NPR 5,515 – 8,605*',
         gdsPerk: 'Value promo seats + doorstep cab link from Kushma',
       },
     ],
   },
   'kathmandu-to-bhairahawa': {
-    indicativeWindow: 'NPR 4,900 – 8,800* (Nepali)',
+    indicativeWindow: 'NPR 7,006 – 11,016* (Nepali)',
     otaLoopholeTitle: 'Winter Terai Fog Buffer & Smooth Airport Transfers',
     otaLoopholeCopy:
       'During Dec–Jan winter fog, early morning slots often delay. We recommend clearer mid-day jet departures when you have international connections or fixed Lumbini schedules.',
@@ -116,21 +116,21 @@ export const GDS_ROUTE_INTEL: Record<string, GdsRouteIntel> = {
         carrier: 'Buddha Air (U4)',
         routing: 'KTM → BWA · 35m Nonstop',
         baggage: '15–20 kg + 5 kg cabin',
-        indicativeRange: 'NPR 5,200 – 8,800*',
+        indicativeRange: 'NPR 7,006 – 11,016*',
         gdsPerk: 'Frequent daily flights + Lumbini hotel pickup options',
       },
       {
         carrier: 'Shree Airlines (N9)',
         routing: 'KTM → BWA · 30m Nonstop (CRJ/Q400)',
         baggage: '15–20 kg + 5 kg cabin',
-        indicativeRange: 'NPR 4,900 – 8,400*',
+        indicativeRange: 'NPR 7,006 – 11,016*',
         gdsPerk: 'Fast jet service with zero hidden booking charges',
       },
       {
         carrier: 'Yeti / Saurya (YT / S1)',
         routing: 'KTM → BWA · 35m Nonstop',
         baggage: '15–20 kg + 5 kg cabin',
-        indicativeRange: 'NPR 4,900 – 8,200*',
+        indicativeRange: 'NPR 7,006 – 11,016*',
         gdsPerk: 'All airlines compared side by side for lowest fare',
       },
     ],
@@ -166,9 +166,9 @@ export const GDS_ROUTE_INTEL: Record<string, GdsRouteIntel> = {
   },
   'pokhara-to-jomsom': {
     indicativeWindow: 'USD 135 – 160* (Foreign) · Nepali rates via desk',
-    otaLoopholeTitle: 'Guaranteed Kushma / Parbat 4WD Backup if Mountain Winds Pause Flights',
+    otaLoopholeTitle: 'Road Backup via Kushma / Parbat if Mountain Winds Stop Flights',
     otaLoopholeCopy:
-      'Jomsom flights stop when Kali Gandaki winds pick up after 10:00 AM. Because our office is right on the Pokhara–Kushma–Beni–Jomsom highway, we can transition you to a 4WD Scorpio without delaying your Muktinath trip.',
+      'Jomsom flights stop when Kali Gandaki winds pick up after 10:00 AM. Because our office is right on the Pokhara–Kushma–Beni–Jomsom highway, we can arrange a 4WD jeep by road (extra cost) so your Muktinath trip keeps moving.',
     carriers: [
       {
         carrier: 'Tara Air (TB)',
@@ -188,16 +188,16 @@ export const GDS_ROUTE_INTEL: Record<string, GdsRouteIntel> = {
   },
   'everest-mountain-flight': {
     indicativeWindow: 'NPR 15,000 – 18,500* (Nepali) · USD 235 – 260* (Foreign)',
-    otaLoopholeTitle: '100% Window Seat Guarantee & Free Clear-Morning Rescheduling',
+    otaLoopholeTitle: 'Window Seat for Every Passenger & Weather Rescheduling',
     otaLoopholeCopy:
-      'Every seat we arrange is a guaranteed window seat with a captain-signed Everest flight certificate and free next-day transfer or full airfare refund if clouds obscure visibility.',
+      'Mountain flights seat every passenger at a window. If the airline cancels for weather, you can move to another morning or take a refund under the airline’s rules; we arrange it for you.',
     carriers: [
       {
         carrier: 'Buddha Air (U4)',
         routing: 'KTM → Mt. Everest → KTM · 55m',
         baggage: 'Camera / small personal bag',
         indicativeRange: 'NPR 15,500+ / USD 245*',
-        gdsPerk: 'Guaranteed window seat · Free weather rescheduling',
+        gdsPerk: 'Window seat for every passenger · Weather rescheduling per airline rules',
       },
       {
         carrier: 'Yeti / Shree Airlines',
@@ -209,7 +209,7 @@ export const GDS_ROUTE_INTEL: Record<string, GdsRouteIntel> = {
     ],
   },
   'kathmandu-to-biratnagar': {
-    indicativeWindow: 'NPR 4,800 – 9,200* (Nepali)',
+    indicativeWindow: 'NPR 8,088 – 12,765* (Nepali)',
     otaLoopholeTitle: 'Compare Jet & ATR Fares Side by Side Without Extra Wallet Fees',
     otaLoopholeCopy:
       'Avoid per-ticket payment gateway charges on consumer portals — compare Buddha, Yeti, Shree CRJ jets, and Saurya live over phone or WhatsApp with instant e-ticket delivery.',
@@ -218,20 +218,20 @@ export const GDS_ROUTE_INTEL: Record<string, GdsRouteIntel> = {
         carrier: 'Buddha Air (U4)',
         routing: 'KTM → BIR · 35m Nonstop',
         baggage: '15–20 kg + 5 kg cabin',
-        indicativeRange: 'NPR 5,200 – 9,200*',
+        indicativeRange: 'NPR 8,088 – 12,765*',
         gdsPerk: 'All-day morning to evening departure choices',
       },
       {
         carrier: 'Shree / Yeti / Saurya',
         routing: 'KTM → BIR · 30–35m Nonstop',
         baggage: '15–20 kg + 5 kg cabin',
-        indicativeRange: 'NPR 4,800 – 8,600*',
+        indicativeRange: 'NPR 8,088 – 12,765*',
         gdsPerk: 'Live promo seat comparison + festive holiday alerts',
       },
     ],
   },
   'kathmandu-to-nepalgunj': {
-    indicativeWindow: 'NPR 6,500 – 12,800* (Nepali)',
+    indicativeWindow: 'NPR 10,800 – 17,148* (Nepali)',
     otaLoopholeTitle: 'Smooth Onward Bardia & Mountain Sector Flight Timing',
     otaLoopholeCopy:
       'Connecting onto morning mountain flights for Humla, Dolpa, or Jumla—or planning Bardia lodge pickups—requires accurate timing checked by a real specialist.',
@@ -240,20 +240,20 @@ export const GDS_ROUTE_INTEL: Record<string, GdsRouteIntel> = {
         carrier: 'Shree Airlines (N9)',
         routing: 'KTM → KEP · 50m Jet / Q400',
         baggage: '20 kg + 5 kg cabin (class dependent)',
-        indicativeRange: 'NPR 6,500 – 12,200*',
+        indicativeRange: 'NPR 10,800 – 17,148*',
         gdsPerk: 'Fastest CRJ jet crossing + preferred seating help',
       },
       {
         carrier: 'Buddha / Yeti / Saurya',
         routing: 'KTM → KEP · 55m Nonstop',
         baggage: '15–20 kg + 5 kg cabin',
-        indicativeRange: 'NPR 6,800 – 12,800*',
+        indicativeRange: 'NPR 10,800 – 17,148*',
         gdsPerk: 'Round-trip return fare bundling',
       },
     ],
   },
   'kathmandu-to-dhangadhi': {
-    indicativeWindow: 'NPR 7,900 – 15,500* (Nepali)',
+    indicativeWindow: 'NPR 14,457 – 23,059* (Nepali)',
     otaLoopholeTitle: 'Save 15+ Hours Road Travel with Clear Baggage Allowances Upfront',
     otaLoopholeCopy:
       'Promo ticket classes differ between 15 kg and 20–25 kg checked weight limits. We confirm exact baggage rules upfront before you pay via eSewa, Khalti, ConnectIPS, or bank transfer.',
@@ -262,20 +262,20 @@ export const GDS_ROUTE_INTEL: Record<string, GdsRouteIntel> = {
         carrier: 'Buddha Air (U4)',
         routing: 'KTM → DHI · 1h 10m Nonstop',
         baggage: '20 kg + 5 kg cabin',
-        indicativeRange: 'NPR 8,200 – 15,500*',
+        indicativeRange: 'NPR 14,457 – 23,059*',
         gdsPerk: 'Morning & afternoon ATR-72 reliability',
       },
       {
         carrier: 'Shree Airlines (N9)',
         routing: 'KTM → DHI · 1h 05m Jet',
         baggage: '20 kg + 5 kg cabin',
-        indicativeRange: 'NPR 7,900 – 14,900*',
+        indicativeRange: 'NPR 14,457 – 23,059*',
         gdsPerk: 'Jet comfort · Optional Api Himal trek coordination',
       },
     ],
   },
   'kathmandu-to-janakpur': {
-    indicativeWindow: 'NPR 4,200 – 7,600* (Nepali)',
+    indicativeWindow: 'NPR 4,565 – 7,070* (Nepali)',
     otaLoopholeTitle: 'Smart Family & Group Seat Allocation Without Sudden Price Jumps',
     otaLoopholeCopy:
       'Booking 4+ seats at once on apps often pushes every passenger into a higher price tier; we split fare buckets cleanly to keep family and pilgrimage totals lower.',
@@ -284,13 +284,13 @@ export const GDS_ROUTE_INTEL: Record<string, GdsRouteIntel> = {
         carrier: 'Buddha Air / Yeti / Shree',
         routing: 'KTM → JKR · 25m Nonstop',
         baggage: '15–20 kg + 5 kg cabin',
-        indicativeRange: 'NPR 4,200 – 7,600*',
+        indicativeRange: 'NPR 4,565 – 7,070*',
         gdsPerk: 'Lower group totals for family & pilgrimage trips',
       },
     ],
   },
   'kathmandu-to-bharatpur': {
-    indicativeWindow: 'NPR 4,100 – 6,500* (Nepali)',
+    indicativeWindow: 'NPR 3,885 – 5,973* (Nepali)',
     otaLoopholeTitle: 'Clear 15 kg Cabin/Checked Caps & Sauraha Safari Transfers',
     otaLoopholeCopy:
       'Smaller aircraft into Bharatpur enforce strict 15 kg limits. We brief flyers beforehand so there are zero surprises at TIA Domestic Terminal and arrange Sauraha resort pickups.',
@@ -299,7 +299,7 @@ export const GDS_ROUTE_INTEL: Record<string, GdsRouteIntel> = {
         carrier: 'Buddha Air / Yeti Airlines',
         routing: 'KTM → BHR · 20m Nonstop',
         baggage: '15 kg + 5 kg cabin',
-        indicativeRange: 'NPR 4,100 – 6,500*',
+        indicativeRange: 'NPR 3,885 – 5,973*',
         gdsPerk: 'Direct Sauraha resort & jungle transfer support',
       },
     ],

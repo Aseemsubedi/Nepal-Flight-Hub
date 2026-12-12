@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight, BookOpen, CheckCircle2, MessageCircle, Phone, ShieldCheck, X } from 'lucide-react';
 import { BRAND } from '../data/travelData';
 import { submitLeadNotification } from '../services/leadDelivery';
+import { saveLeadToSheet, takeRememberedSearch } from '../services/leadSheet';
 import './QuoteModal.css';
 
 export interface ModalContext {
@@ -112,6 +113,16 @@ export function QuoteModal({ context, onClose, onNavigate }: QuoteModalProps) {
         ...(notes.trim() ? [`Preferred Dates / Notes: ${notes.trim()}`] : []),
       ].join('\n'),
     });
+    const search = takeRememberedSearch();
+    saveLeadToSheet({
+      ...search,
+      source: `Quote / callback: ${context.title}`,
+      name,
+      phone,
+      notes: [search.notes, context.subtitle, ...(context.highlights ?? []), notes.trim() ? `Customer notes: ${notes.trim()}` : '']
+        .filter(Boolean)
+        .join(' | '),
+    });
     setSubmittedWaUrl(buildWhatsappQuoteUrl(context, name, phone, notes));
     setNotes('');
   };
@@ -166,7 +177,7 @@ export function QuoteModal({ context, onClose, onNavigate }: QuoteModalProps) {
           <div className="quote-human-banner" role="note" aria-label="Personal human travel advisor guarantee">
             <div className="quote-human-avatar-wrap">
               <img
-                src="/images/agent-avatar.jpg"
+                src="/images/agent-avatar.webp"
                 alt="Your personal Nepal Flight Hub travel specialist"
                 className="quote-human-avatar"
               />

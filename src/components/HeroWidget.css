@@ -1,7 +1,7 @@
 .hero-section {
   position: relative;
   background-color: var(--color-navy-deep);
-  background-image: url('/images/hero-bg.jpg');
+  background-image: url('/images/hero-bg.webp');
   background-size: cover;
   background-position: center;
   padding: 48px 0 60px;

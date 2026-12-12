@@ -28,7 +28,7 @@ async function prerender() {
   const sitemapRoutes = getSitemapPaths();
 
   for (const routePath of routes) {
-    const { appHtml, title, description, canonical, robots, jsonLd } = render(routePath);
+    const { appHtml, title, description, canonical, robots, jsonLd, alternates, lang } = render(routePath);
     const safeTitle = escapeHtml(title);
     const safeDesc = escapeHtml(description);
     const safeCanonical = escapeHtml(canonical);
@@ -43,6 +43,9 @@ async function prerender() {
       `    <meta property="og:description" content="${safeDesc}" />`,
       `    <meta name="twitter:title" content="${safeTitle}" />`,
       `    <meta name="twitter:description" content="${safeDesc}" />`,
+      ...(alternates ?? []).map(
+        (a) => `    <link rel="alternate" hreflang="${escapeHtml(a.hreflang)}" href="${escapeHtml(a.href)}" />`,
+      ),
     ].join('\n');
 
     let html = template.replace(
@@ -55,6 +58,11 @@ async function prerender() {
       `<meta name="robots" content="${safeRobots}" />`,
     );
 
+    if (lang && lang !== 'en') {
+      html = html.replace('<html lang="en">', `<html lang="${escapeHtml(lang)}">`);
+      html = html.replace('<meta property="og:locale" content="en_US" />', '<meta property="og:locale" content="ne_NP" />');
+    }
+
     const jsonLdScript = `<script type="application/ld+json">${jsonLd}</script>`;
     html = html.replace('<!--__JSON_LD__-->', jsonLdScript);
     html = html.replace(
@@ -62,8 +70,16 @@ async function prerender() {
       `<div id="root" data-ssr-path="${escapeHtml(routePath)}">${appHtml}</div>`,
     );
 
+    if (routePath !== '/') {
+      // The hero background is only used on the home page; don't make mobile download it elsewhere.
+      html = html.replace(/\s*<link rel="preload" as="image" href="\/images\/hero-bg\.webp"[^>]*>/, '');
+    }
+
     if (routePath === '/') {
       await fs.writeFile(indexPath, html, 'utf-8');
+    } else if (routePath === '/404') {
+      // Served by Apache/LiteSpeed via "ErrorDocument 404 /404.html" with a real 404 status
+      await fs.writeFile(path.join(distDir, '404.html'), html, 'utf-8');
     } else {
       const cleanRel = routePath.replace(/^\/+/, '');
       const dirIndexFile = path.join(distDir, cleanRel, 'index.html');

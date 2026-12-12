@@ -710,7 +710,7 @@ const VACATION_SEO_EXTRAS: Record<
       {
         question: 'What happens if the Everest mountain flight cancels due to morning clouds?',
         answer:
-          'Airlines either reschedule to the next clear morning slot free of cost or provide a full airfare refund when weather prevents viewing.',
+          'If the airline cancels for weather, you can usually move to the next clear morning or take a refund under the airline’s fare rules.',
       },
     ],
   },

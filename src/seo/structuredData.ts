@@ -1,3 +1,5 @@
+import { COMPANY } from '../config/siteConfig';
+import { SAME_AS_PROFILES } from '../config/siteConfig';
 import {
   BRAND,
   FAQ_ITEMS,
@@ -22,6 +24,11 @@ export function buildOrganizationNode() {
     '@id': ORG_ID,
     name: BRAND.name,
     legalName: BRAND.legalOperator,
+    taxID: COMPANY.panVat,
+    identifier: [
+      { '@type': 'PropertyValue', propertyID: 'Company registration (Nepal)', value: COMPANY.registrationNo },
+      { '@type': 'PropertyValue', propertyID: 'PAN (Nepal)', value: COMPANY.panVat },
+    ],
     slogan: BRAND.tagline,
     alternateName: ['Nepal Flight Hub Nepal', 'Nepal Flight Hub Kushma Parbat'],
     url: `${SITE_URL}/`,
@@ -29,7 +36,7 @@ export function buildOrganizationNode() {
       '@type': 'ImageObject',
       url: `${SITE_URL}/favicon.svg`,
     },
-    image: `${SITE_URL}/images/hero-bg.jpg`,
+    image: `${SITE_URL}/images/hero-bg.webp`,
     description:
       'Nepal Flight Hub (nepalflighthub.com) is a full-service travel agency in Kushma 05, Parbat, Nepal offering 24/7 domestic & international flight ticketing, Australia/Japan/UK/USA/Schengen visa assistance, custom holiday packages, Nepal treks, and airline web check-in.',
     telephone: '+977-9857619999',
@@ -56,8 +63,10 @@ export function buildOrganizationNode() {
       { '@type': 'City', name: 'Kushma' },
       { '@type': 'City', name: 'Pokhara' },
       { '@type': 'City', name: 'Kathmandu' },
+      { '@type': 'Country', name: 'Australia' },
       { '@type': 'Place', name: 'Worldwide' },
     ],
+    ...(SAME_AS_PROFILES.length > 0 ? { sameAs: SAME_AS_PROFILES } : {}),
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
@@ -165,7 +174,7 @@ export function buildStructuredDataGraph() {
         breadcrumb: { '@id': `${SITE_URL}/#breadcrumb` },
         primaryImageOfPage: {
           '@type': 'ImageObject',
-          url: `${SITE_URL}/images/hero-bg.jpg`,
+          url: `${SITE_URL}/images/hero-bg.webp`,
         },
         inLanguage: 'en',
       },

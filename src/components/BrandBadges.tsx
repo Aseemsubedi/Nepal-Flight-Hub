@@ -1,3 +1,4 @@
+import { SHOW_IATA_BADGE } from '../config/siteConfig';
 export function PaymentAndTrustLogos() {
   return (
     <div className="hq-badges-row" aria-label="Security and accepted payment methods">
@@ -26,41 +27,20 @@ export function PaymentAndTrustLogos() {
         </svg>
       </div>
 
-      {/* IATA */}
-      <div className="hq-badge-item" title="IATA Accredited Travel Partner">
-        <svg viewBox="0 0 92 36" width="88" height="34" role="img" aria-label="IATA">
-          <rect x="1" y="1" width="90" height="34" rx="5" fill="#ffffff" stroke="#dbe3ee" />
-          {/* Globe */}
-          <circle cx="46" cy="11.5" r="6" fill="#004b87" />
-          <ellipse cx="46" cy="11.5" rx="2.7" ry="5.8" fill="none" stroke="#ffffff" strokeWidth="0.9" />
-          <path d="M40.2 11.5H51.8M41.3 8.8H50.7M41.3 14.2H50.7" stroke="#ffffff" strokeWidth="0.85" />
-          {/* Left Wing */}
-          <path
-            d="M27.5 11.8H38.8L37.5 13.7H29.6L27.5 11.8ZM30.2 14.5H38.5L39.6 16.4H32.2L30.2 14.5ZM33.2 17.2H40.3L41.8 18.8H35.2L33.2 17.2Z"
-            fill="#004b87"
-          />
-          {/* Right Wing */}
-          <path
-            d="M64.5 11.8H53.2L54.5 13.7H62.4L64.5 11.8ZM61.8 14.5H53.5L52.4 16.4H59.8L61.8 14.5ZM58.8 17.2H51.7L50.2 18.8H56.8L58.8 17.2Z"
-            fill="#004b87"
-          />
-          {/* IATA Wordmark */}
-          <text
-            x="46"
-            y="30"
-            textAnchor="middle"
-            fill="#004b87"
-            fontSize="11.5"
-            fontWeight="900"
-            fontStyle="italic"
-            letterSpacing="1.6"
-            fontFamily="Outfit, sans-serif"
-          >
-            IATA
-          </text>
-        </svg>
-      </div>
+      {/* IATA partner (text only: the IATA logo is reserved for accredited agents) */}
+      {SHOW_IATA_BADGE && (
+        <div className="hq-badge-item hq-badge-text" title="Tickets are issued through our IATA-accredited ticketing partners">
+          <span>Tickets via IATA-accredited partners</span>
+        </div>
+      )}
+      <PaymentItems />
+    </div>
+  );
+}
 
+function PaymentItems() {
+  return (
+    <>
       {/* eSewa */}
       <div className="hq-badge-item" title="eSewa Digital Wallet">
         <svg viewBox="0 0 110 36" width="102" height="34" role="img" aria-label="eSewa">
@@ -140,6 +120,18 @@ export function PaymentAndTrustLogos() {
             mastercard
           </text>
         </svg>
+      </div>
+    </>
+  );
+}
+
+/** Compact payment-method strip shown next to fares. */
+export function PaymentLogosInline({ note }: { note?: string }) {
+  return (
+    <div className="pay-inline" aria-label="Accepted payment methods">
+      <span className="pay-inline-label">{note ?? 'Pay by'}</span>
+      <div className="pay-inline-row">
+        <PaymentItems />
       </div>
     </div>
   );

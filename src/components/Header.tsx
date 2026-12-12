@@ -65,7 +65,7 @@ export function Header({ onOpenQuickInquiry, onNavAction }: HeaderProps) {
           {NAV_LINKS.map((item) => (
             <a
               key={item.label}
-              href={`/${item.href}`}
+              href={item.href.startsWith("/") ? item.href : `/${item.href}`}
               className="header-nav-link"
               onClick={(e) => {
                 if (onNavAction) {
@@ -103,7 +103,7 @@ export function Header({ onOpenQuickInquiry, onNavAction }: HeaderProps) {
             <Phone size={14} aria-hidden="true" />
             <span>{BRAND.phoneDisplay}</span>
             <span className="mobile-avatar-wrap">
-              <img src="/images/agent-avatar.jpg" alt="" className="mobile-avatar" />
+              <img src="/images/agent-avatar.webp" alt="Nepal Flight Hub travel agent" className="mobile-avatar" />
               <span className="online-dot" aria-hidden="true" />
             </span>
           </a>
@@ -115,7 +115,7 @@ export function Header({ onOpenQuickInquiry, onNavAction }: HeaderProps) {
           {NAV_LINKS.map((item) => (
             <a
               key={item.label}
-              href={`/${item.href}`}
+              href={item.href.startsWith("/") ? item.href : `/${item.href}`}
               className="mobile-drawer-link"
               onClick={(e) => {
                 setMobileMenuOpen(false);

@@ -212,3 +212,39 @@
     padding-inline: 44px;
   }
 }
+
+.hq-badge-text {
+  padding: 0 4px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--color-text-muted, #64748b);
+}
+.hq-badge-text:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.footer-popular {
+  background-color: var(--color-navy-deep);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px 0;
+  font-size: 0.82rem;
+}
+.footer-popular .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+}
+.footer-popular-label {
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+}
+.footer-popular a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  padding: 4px 0;
+}
+.footer-popular a:hover {
+  text-decoration: underline;
+}

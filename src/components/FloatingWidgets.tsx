@@ -28,7 +28,7 @@ export function FloatingWidgets() {
           </button>
 
           <img
-            src="/images/agent-avatar.jpg"
+            src="/images/agent-avatar.webp"
             alt="Nepal Flight Hub advisor"
             className="floating-expert-avatar"
           />

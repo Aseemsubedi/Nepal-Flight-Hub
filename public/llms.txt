@@ -19,10 +19,23 @@
 3. **Visa Assistance & Document Desk**: End-to-end Tourist, Visitor, Student, Dependent, Business, Transit, and Nepal E-Passport assistance for Australia, Japan, UK, Schengen Europe, USA, Canada, UAE, Thailand, Singapore, Malaysia, and South Korea.
 4. **Vacation Packages & Custom Tours**: Fixed-departure and tailor-made holidays including Pokhara–Kushma–Mustang, Thailand, Dubai & Abu Dhabi, Bali, and Kathmandu–Everest View tours, with 15-minute full itinerary and quote delivery.
 5. **Featured Treks in Nepal (Parbat, Annapurna & Far-West)**: Guided village homestay and alpine ridge treks including Kokhe Danda Trek, Khopra Ridge Trek, Api Himal Base Camp Trek, Mardi Himal Trek, 4 Days Poon Hill Trek, Muldai Viewpoint Trek, 3-Day Kokhe Danda Hike, Multiple Viewpoints Trek, Annapurna Base Camp Trek, and Annapurna Circuit Trek.
-6. **Quick Airline Web Check-In Portal**: Instant official self check-in links and step-by-step instructions for 89 domestic Nepal, Asian, Middle East, European, and global airlines.
+6. **Quick Airline Web Check-In Portal**: Instant official self check-in links and step-by-step instructions for 90 domestic Nepal, Asian, Middle East, European, and global airlines.
 
 ## Key Directories & Pages
-- Flights Directory (21 Corridors): https://nepalflighthub.com/flights
+- Flights Directory (64 routes, dated fares): https://nepalflighthub.com/flights
+- Australia to Nepal flights (Sydney, Melbourne, Brisbane, Perth, Adelaide, Canberra): https://nepalflighthub.com/australia-to-nepal-flights
+- Student flights Nepal to Australia: https://nepalflighthub.com/student-flights-nepal-to-australia
+- Pay from Australia: https://nepalflighthub.com/pay-from-australia
+- Request a fare (WhatsApp): https://nepalflighthub.com/fare-request
+- Domestic flights for tourists and trekkers arriving in Nepal: https://nepalflighthub.com/domestic-flights-nepal-for-tourists
+- Nepal trekking flights (Lukla, Jomsom, Pokhara) in USD with GBP/EUR/AUD estimates: https://nepalflighthub.com/nepal-trekking-flights
+- Nepal domestic flights for Indian citizens (Nepali fare, INR): https://nepalflighthub.com/nepal-domestic-flights-for-indians
+- 尼泊尔国内航班预订 (Chinese): https://nepalflighthub.com/zh/nepal-domestic-flights
+- Vols intérieurs au Népal (French): https://nepalflighthub.com/fr/vols-interieurs-nepal
+- Binnenlandse vluchten Nepal (Dutch): https://nepalflighthub.com/nl/binnenlandse-vluchten-nepal
+- Personal travel agent in Nepal (VIP, business, families; 24/7 team): https://nepalflighthub.com/personal-travel-agent-nepal
+- Nepali-language route pages: https://nepalflighthub.com/ne/flights/kathmandu-to-pokhara (and 15 more under /ne/flights/)
+- Nepal domestic flight ticket prices 2026: https://nepalflighthub.com/guides/nepal-domestic-flight-ticket-price
 - Visa Assistance Guides (8 Countries): https://nepalflighthub.com/visa-assistance
 - Guided Nepal Treks (10 Itineraries): https://nepalflighthub.com/treks
 - Holiday Tour Packages (5 Curated Tours): https://nepalflighthub.com/vacations

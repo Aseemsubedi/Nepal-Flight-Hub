@@ -62,7 +62,9 @@ export function AirportAutocomplete({
   const [highlightedIndex, setHighlightedIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
 
+  // Load the 100 KB airport list only when the visitor opens the field (faster first load)
   useEffect(() => {
+    if (!open || airports.length > 0) return;
     let active = true;
     loadGlobalAirports().then((data) => {
       if (active) setAirports(data);
@@ -70,7 +72,7 @@ export function AirportAutocomplete({
     return () => {
       active = false;
     };
-  }, []);
+  }, [open, airports.length]);
 
   useEffect(() => {
     if (!open) return;
