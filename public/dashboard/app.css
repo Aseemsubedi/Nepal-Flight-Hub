@@ -38,10 +38,6 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .top .in{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
 .top b{font-size:16px;flex:1}
 .top .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:34px;padding:4px 12px}
-nav.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:54px;z-index:4;overflow-x:auto}
-nav.tabs .in{max-width:1200px;margin:0 auto;display:flex;gap:2px;padding:0 10px}
-nav.tabs button{border:0;background:none;padding:12px 12px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;color:var(--mute)}
-nav.tabs button.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
 main{max-width:1200px;margin:0 auto;padding:16px}
 /* tables */
 .tw{overflow-x:auto}
@@ -79,8 +75,6 @@ tfoot td{font-weight:650;background:#fafbfc}
 .pill.refunded{background:#efe7fb;color:#5b3a99}
 #sync{font-size:12px;opacity:.9}
 .grid{margin:12px 0}
-.mt10{margin-top:10px}.mb10{margin-bottom:10px}.my10{margin:10px 0}.grow-sm{flex:1;max-width:260px}
-.extra-box{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fafbfc}
-.extra-box summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--brand)}
+.mb10{margin-bottom:10px}.mt10{margin-top:10px}.my10{margin:10px 0}
 .sep{border:0;border-top:1px solid var(--line);margin:14px 0}
 @media (max-width:720px){table.cards td:empty{display:none}}
