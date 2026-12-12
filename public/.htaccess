@@ -10,9 +10,13 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\.nepalflighthub\.com$ [NC]
 RewriteRule ^ https://nepalflighthub.com%{REQUEST_URI} [L,R=301]
 
-# Redirect accidental trailing slash (except root "/") to canonical non-slash URL
+# Redirect accidental trailing slash (except root "/" and /dashboard/) to canonical non-slash URL
 RewriteCond %{REQUEST_URI} ^(.+)/$
+RewriteCond %{REQUEST_URI} !^/dashboard/$
 RewriteRule ^ https://nepalflighthub.com%1 [L,R=301]
+
+# Serve /dashboard or /dashboard/ without directory slash conflicts
+RewriteRule ^dashboard/?$ /dashboard.html [L]
 
 # Serve pre-rendered flat HTML files directly without directory trailing-slash 301
 RewriteCond %{REQUEST_FILENAME} !-f

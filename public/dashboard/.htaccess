@@ -1,5 +1,10 @@
 # Nepal Flight Hub desk: private, never indexed, never cached.
 Options -Indexes
+DirectorySlash Off
+DirectoryIndex /dashboard.html
+RewriteEngine On
+RewriteRule ^$ /dashboard.html [L]
+
 <IfModule mod_headers.c>
   Header always set X-Robots-Tag "noindex, nofollow, noarchive"
   Header set Cache-Control "no-store, max-age=0"
