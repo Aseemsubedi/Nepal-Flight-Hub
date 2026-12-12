@@ -1,0 +1,17 @@
+{
+  "name": "Nepal Flight Hub — Flights, Visa Assistance, Tours & Treks",
+  "short_name": "Nepal Flight Hub",
+  "description": "Talk to real travel experts at Nepal Flight Hub (Kushma 05, Parbat, Nepal) for domestic & international flights, visa assistance, vacation packages, Nepal treks, and airline web check-in.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#063970",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
