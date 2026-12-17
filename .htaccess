@@ -1,0 +1,61 @@
+DirectorySlash Off
+DirectoryIndex index.html
+RewriteEngine On
+
+# Real 404 status for unknown URLs (fixes soft 404s). 404.html is prerendered with noindex.
+ErrorDocument 404 /404.html
+
+# Force HTTPS and canonical non-www domain (https://nepalflighthub.com)
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.nepalflighthub\.com$ [NC]
+RewriteRule ^ https://nepalflighthub.com%{REQUEST_URI} [L,R=301]
+
+# Redirect accidental trailing slash (except root "/" and /dashboard/) to canonical non-slash URL
+RewriteCond %{REQUEST_URI} ^(.+)/$
+RewriteCond %{REQUEST_URI} !^/dashboard/$
+RewriteRule ^ https://nepalflighthub.com%1 [L,R=301]
+
+# Serve /dashboard or /dashboard/ without directory slash conflicts
+RewriteRule ^dashboard/?$ /dashboard.html [L]
+
+# Serve pre-rendered flat HTML files directly without directory trailing-slash 301
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ /$1.html [L]
+
+# NOTE: the old "fallback every unknown path to index.html" rule was removed on purpose.
+# Every real page is prerendered, so anything else is a genuine 404.
+
+<IfModule mod_headers.c>
+  # Hashed JS/CSS bundles never change: cache for a year
+  <FilesMatch "\.(js|css|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Images: cache for 30 days
+  <FilesMatch "\.(webp|jpg|jpeg|png|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  # HTML: let the CDN cache for 10 minutes so fare updates show quickly
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, s-maxage=600, must-revalidate"
+  </FilesMatch>
+  # Private desk page (/dashboard): never indexed or cached, locked down.
+  # Kept after the .html rule so its no-store wins.
+  <Files "dashboard.html">
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+    Header set Cache-Control "no-store, max-age=0"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "no-referrer"
+    Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
+  </Files>
+
+  # airports.json is large and rarely changes
+  <FilesMatch "airports\.json$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+# Compress text files (ignored if the server already compresses)
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/xml application/xml text/plain
+</IfModule>
